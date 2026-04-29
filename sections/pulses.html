@@ -1,0 +1,64 @@
+<header class="page">
+  <h1>Pulses</h1>
+  <div class="meta">In-arena micro-objectives. Quests are between sessions; pulses are within the run.</div>
+</header>
+
+<div class="card">
+  <h2>Pulse pool</h2>
+  <p>Three pulse cards visible at once during a run. Cards rotate as completed or expired. UI: <code>StarterGui.PulseHUD</code> with <code>Card1 / Card2 / Card3</code>.</p>
+  <div class="grid two">
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Inhale 30 Pebble-tier (T1) objects</span><span class="win">60s</span></div>
+      <div class="reward">50 Diamonds + 50 SXP + 5 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Reach Vehicle tier (T3)</span><span class="win">90s</span></div>
+      <div class="reward">100 Diamonds + 100 SXP + 10 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Reach Building tier (T4)</span><span class="win">120s</span></div>
+      <div class="reward">200 Diamonds + 150 SXP + 15 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Reach City tier (T6)</span><span class="win">180s</span></div>
+      <div class="reward">1 Spin + 250 SXP + 30 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Devour first Skyscraper (T6) this run</span><span class="win">90s</span></div>
+      <div class="reward">250 Diamonds + 200 SXP + 20 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Damage the Map 2 boss for 100K HP</span><span class="win">120s</span></div>
+      <div class="reward">250 Diamonds + 150 SXP + 15 PC + 1 streak</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Survive 90s at City+ tier</span><span class="win">90s</span></div>
+      <div class="reward">250 Diamonds + 100 SXP + 10 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Sprint-inhale 8 Vehicle-tier objects</span><span class="win">90s</span></div>
+      <div class="reward">+50% diamonds 60s + 75 SXP + 10 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Use 3 pet abilities in one run</span><span class="win">120s</span></div>
+      <div class="reward">Common crate + 150 SXP + 15 PC</div>
+    </div>
+    <div class="pulse-card" style="border-left-color:var(--gold)">
+      <div class="head"><span class="obj">Reach Planet tier (T9) — rare lategame</span><span class="win">240s</span></div>
+      <div class="reward">Premium Egg + 500 SXP + 75 PC</div>
+    </div>
+    <div class="pulse-card" style="border-left-color:var(--purple)">
+      <div class="head"><span class="obj">Hatch egg in lobby this session</span><span class="win">one-shot/session</span></div>
+      <div class="reward">100 SXP + 1 free Starter Egg</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li>New module: <code>PulseManager</code> server-authoritative, picks 3 weighted pulses on run-start</li>
+    <li>UI: <code>StarterGui.PulseHUD</code> + <code>PulseHUD.client.luau</code></li>
+    <li>New remote: <code>PulseEvent</code></li>
+  </ul>
+</div>

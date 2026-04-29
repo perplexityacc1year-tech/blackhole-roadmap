@@ -1,0 +1,172 @@
+<header class="page">
+  <h1>UI Contract</h1>
+  <div class="meta">Track G. Build UIs in Studio first. Controllers wire by name with 10s WaitForChild + graceful degrade.</div>
+</header>
+
+<div class="card warn">
+  <h2>Build rule</h2>
+  <p>Build the UI in Studio (create the ScreenGui / Frames / Buttons as Instances). Then wire scripts to reference and drive it.</p>
+  <p><b>Never construct UI Instances inside gameplay scripts at runtime.</b></p>
+</div>
+
+<div class="card">
+  <h2>Visual style — cartoony-stylish chunky</h2>
+  <p>UI sits over Lego-cartoony maps. Standard Roblox shipping practice — Pet Sim 99 / Adopt Me / Build a Boat / Grow a Garden all do this. Specifically:</p>
+  <ul>
+    <li><b>Chunky, not thin.</b> Thick rounded borders, bold fills, visible drop shadows. Not Apple-style minimal outlines.</li>
+    <li><b>Saturated colors.</b> Bright purples, golds, deep voids — cosmic palette. No pastels.</li>
+    <li><b>Bold rounded sans-serif.</b> Fredoka, Baloo, Luckiest Guy — not thin elegant fonts.</li>
+    <li><b>Filled icons.</b> Simple shapes, readable from across a phone screen. No line-art.</li>
+    <li><b>Soft shadows behind cards/buttons.</b> Adds depth without going realistic.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Theme module</h2>
+  <p>Net-new UIs read from <code>ReplicatedStorage/Modules/Theme.luau</code> — color / font / size tokens. Existing UIs migrate opportunistically.</p>
+</div>
+
+<div class="card">
+  <h2>UI list</h2>
+  <table>
+    <thead><tr><th>UI</th><th>Studio path</th><th>Required children</th><th>Controller</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>FTUE</td>
+        <td><code>StarterGui.FTUEGui</code></td>
+        <td>Overlay, PromptText, SkipButton, ProgressBar</td>
+        <td><code>FTUEController.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Pulse HUD</td>
+        <td><code>StarterGui.PulseHUD</code></td>
+        <td>Card1 / Card2 / Card3</td>
+        <td><code>PulseHUD.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Level HUD</td>
+        <td><code>StarterGui.LevelHUD</code></td>
+        <td>Bar, LevelLabel, LevelUpBurst</td>
+        <td><code>LevelHUD.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Run Resume</td>
+        <td><code>StarterGui.RunResumePrompt</code></td>
+        <td>FreeButton, PaidButton, AdButton, Countdown</td>
+        <td><code>RunResumePrompt.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Season Pass</td>
+        <td><code>Windows.SeasonPass</code></td>
+        <td>TierLadder (50), XPBar, BuyButton, UpgradeButton</td>
+        <td><code>SeasonPassUI.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Starter Pack</td>
+        <td><code>StarterGui.StarterPackPromo</code></td>
+        <td>Countdown, BuyButton, RewardPreview</td>
+        <td><code>StarterPackUI.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Offer Slot</td>
+        <td><code>StarterGui.OfferSlot</code></td>
+        <td>OfferImage, OfferText, BuyButton, Dismiss</td>
+        <td><code>OfferSlot.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>PB Chase Bar</td>
+        <td><code>StarterGui.PBChaseBar</code></td>
+        <td>Bar, PBLabel, NextRankLabel</td>
+        <td>extends PersonalBestUI</td>
+      </tr>
+      <tr>
+        <td>Global Ticker</td>
+        <td><code>StarterGui.GlobalTicker</code></td>
+        <td>Marquee, Message</td>
+        <td><code>GlobalTicker.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Mythic Reveal</td>
+        <td><code>StarterGui.MythicReveal</code></td>
+        <td>Backdrop, SkinViewport, SkinName, Glow</td>
+        <td><code>MythicReveal.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Pets Inventory</td>
+        <td><code>Windows.Pets</code></td>
+        <td>PetGrid, EquipSlots (3–6), Filters, LockButton, DeleteButton</td>
+        <td><code>PetsUI.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Egg Hatching</td>
+        <td><code>Windows.Eggs</code></td>
+        <td>EggDisplays, BuyButton 1× / 10× / 100×, HatchAnimation</td>
+        <td><code>EggUI.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Hatch Reveal</td>
+        <td><code>StarterGui.HatchReveal</code></td>
+        <td>EggCrack, PetReveal, RarityFlash, VariantBadge, MultiResults</td>
+        <td><code>HatchReveal.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Quests</td>
+        <td><code>Windows.Quests</code></td>
+        <td>DailyTab, WeeklyTab, QuestList, ClaimAll, FreezeTokenCount, ResetTimer</td>
+        <td><code>QuestsUI.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Rebirth Prompt</td>
+        <td><code>StarterGui.RebirthPrompt</code></td>
+        <td>Preview, KeptList, LostList, GainsList, Confirm, Cancel</td>
+        <td><code>RebirthUI.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Spectator HUD (PvE)</td>
+        <td><code>StarterGui.SpectateHUD</code></td>
+        <td>TargetName, TargetScore, BossHP, CheerButton, ContinueRunButton, SwitchTarget, LobbyButton</td>
+        <td><code>SpectateHUD.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Boss HUD</td>
+        <td><code>StarterGui.BossHUD</code></td>
+        <td>BossName, BossHPBar, BossPhaseLabel, RetreatPortalIndicator, AbilityCooldownRow, ScoreCounter</td>
+        <td><code>BossHUD.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Materials Inventory</td>
+        <td><code>Windows.Materials</code></td>
+        <td>MaterialGrid, CountLabel per cell, UseButton, TooltipFrame</td>
+        <td><code>MaterialsUI.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Materials HUD</td>
+        <td><code>StarterGui.MaterialsHUD</code></td>
+        <td>top-bar icon + count, GainAnimation</td>
+        <td><code>MaterialsHUD.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Boss Speedrun LB</td>
+        <td><code>Windows.BossLeaderboard</code></td>
+        <td>BossSelector, TimeList (top 50), YourBest, WeeklyResetTimer, SeasonBadge</td>
+        <td><code>BossLBUI.client.luau</code></td>
+      </tr>
+      <tr>
+        <td>Map Portal</td>
+        <td><code>Workspace.Lobby.MapPortals.MapN</code></td>
+        <td>PortalGeometry, LockedIcon, RequiredMaterialsLabel, EnterPrompt</td>
+        <td><code>MapPortal.client.luau</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>UX rules</h2>
+  <ul>
+    <li><b>Mass-hatch must offer 1× / 10× / 100×.</b> Players who can't 100×-hatch in 10 seconds will not stick.</li>
+    <li><b>Don't show pet inventory before first hatch.</b> First-hatch wonder is the highest-ROI moment in the game.</li>
+    <li><b>FTUE final step</b> hatches a free Starter Egg as the reward (instead of Diamonds). Pet equip = the strongest possible "this is what your game is about" signal at minute 1.</li>
+    <li><b>Lobby Play CTA</b> shows skin AND pet podium spinning + live player count.</li>
+  </ul>
+</div>

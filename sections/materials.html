@@ -1,0 +1,70 @@
+<header class="page">
+  <h1>Materials</h1>
+  <div class="meta">Boss-drop currency. Gates map progression. Separate from PetCoins / Diamonds.</div>
+</header>
+
+<div class="card">
+  <h2>Why a third currency</h2>
+  <ul>
+    <li><b>Diamonds</b> — earned in arena, spent on skin crates and impulse SKUs</li>
+    <li><b>PetCoins</b> — earned in arena, spent on egg hatches</li>
+    <li><b>Materials</b> — dropped from bosses, spent on map unlocks (and post-launch: crafting / cosmic eggs / map-specific upgrades)</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px">Materials are <b>scarce and earned</b>. Boss drops only — no purchase path at launch. This makes boss kills meaningful events.</p>
+</div>
+
+<div class="card">
+  <h2>Material types (launch)</h2>
+  <table>
+    <thead><tr><th>Material</th><th>Source</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Tier-3 Material (Map 2 Mini-Boss drop)</td><td>Map 2 mini-boss kill</td><td>Unlocks Map 3 portal (when Map 3 ships)</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--ink-mute);font-size:12px;margin-top:6px">More material types defined as Map 3+ is designed.</p>
+</div>
+
+<div class="card">
+  <h2>Drop rules</h2>
+  <ul>
+    <li>Boss kill = guaranteed 1 material (no RNG). Players can rely on it.</li>
+    <li>Materials are <b>banked instantly</b> on kill — no in-run loss if you die later.</li>
+    <li>Killing the same boss multiple times keeps dropping materials. Stockpile for post-launch use cases.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>UI</h2>
+  <table>
+    <thead><tr><th>UI</th><th>Studio path</th><th>Required children</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Materials Inventory</td>
+        <td><code>Windows.Materials</code></td>
+        <td>MaterialGrid, CountLabel per cell, UseButton (per material), TooltipFrame</td>
+      </tr>
+      <tr>
+        <td>HUD counter</td>
+        <td><code>StarterGui.MaterialsHUD</code></td>
+        <td>top-bar icon + count, animates when material is gained</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>ProfileTemplate addition</h2>
+  <pre><code>Materials = {},     -- {[materialId] = count}</code></pre>
+</div>
+
+<div class="card">
+  <h2>Post-launch expansion (placeholder)</h2>
+  <p>Materials are designed to scale beyond map gating. Likely uses post-launch:</p>
+  <ul>
+    <li>Cosmic eggs — special pet pool unlocked by spending materials</li>
+    <li>Map-specific upgrades — pet stat boosts, ability cooldown reductions, retreat-speed buffs</li>
+    <li>Crafting — combine materials for higher-tier rewards</li>
+    <li>Trading bait — once trading ships, materials become a tradeable resource</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px">Don't build any of this for launch. Reserve the surface area, keep the system extensible.</p>
+</div>

@@ -1,0 +1,98 @@
+<header class="page">
+  <h1>Quests</h1>
+  <div class="meta">Track Q. Replaces existing DailyChallenges with a quest pool engine. 23-hour soft-reset.</div>
+</header>
+
+<div class="card">
+  <h2>Q1 — Quest pool</h2>
+  <p>New file: <code>ReplicatedStorage/Modules/QuestPool.luau</code> — 30+ quest definitions, weighted by difficulty.</p>
+  <p>Modify: <code>DailyChallenges.server.luau</code> → renamed <code>QuestManager.server.luau</code>. Old DataStore <code>DailyChallenges_v1</code> orphaned; new key <code>Quests_v2</code>.</p>
+
+  <h3>Daily slate — 3 quests, scales to 5 with rebirth</h3>
+  <div class="grid three">
+    <div class="quest-card">
+      <div class="lbl">Short · 3–5 min</div>
+      <div class="obj">Inhale 100 Pebble-tier objects</div>
+      <div class="obj">Hatch 1 egg</div>
+      <div class="obj">Reach Building tier (T4) in one run</div>
+      <div class="reward">PetCoins + Season XP</div>
+    </div>
+    <div class="quest-card">
+      <div class="lbl">Medium · 10–15 min</div>
+      <div class="obj">Devour 5 Schools (T5) in one run</div>
+      <div class="obj">Earn 200 PetCoins</div>
+      <div class="obj">Reach City tier (T6) in &lt; 8 min</div>
+      <div class="reward">PetCoins + Season XP</div>
+    </div>
+    <div class="quest-card">
+      <div class="lbl">Long · 20+ min</div>
+      <div class="obj">Fully consume your first Skyscraper (T6)</div>
+      <div class="obj">Defeat the Map 2 mini-boss</div>
+      <div class="obj">Reach Top 10 on server LB</div>
+      <div class="reward">Eggs / Spins / Diamonds / Materials</div>
+    </div>
+  </div>
+
+  <h3>Weekly slate — 2 quests</h3>
+  <div class="grid two">
+    <div class="quest-card">
+      <div class="lbl">Grindy</div>
+      <div class="obj">Hatch 50 eggs</div>
+      <div class="obj">Devour 100 Building-tier objects</div>
+    </div>
+    <div class="quest-card">
+      <div class="lbl">Stretch</div>
+      <div class="obj">Defeat the Map 2 boss 5 times this week</div>
+      <div class="obj">Hatch your first Legendary pet</div>
+      <div class="obj">Reach Rebirth 1</div>
+      <div class="obj">Complete 10 daily quests</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Q2 — 23-hour soft-reset</h2>
+  <p>Quests reset 23h after the player <b>CLAIMED</b> yesterday's quest, not at calendar midnight.</p>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Why 23h, not 24h:</b> Locks in two-sessions-per-day cadence — player trained to come back ~1h earlier each day. Standard PS99 / Blade Ball pattern.</p>
+</div>
+
+<div class="card">
+  <h2>Q3 — Streak Freeze Tokens</h2>
+  <p>Player gets 1 freeze token per Sunday claim. Missing a day burns a token before breaking the streak.</p>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Hard rule:</b> Don't ship Q1 / Q2 without freeze tokens. Single missed day cratering D7 is the most common Roblox retention failure.</p>
+</div>
+
+<div class="card">
+  <h2>Q4 — UI contract</h2>
+  <table>
+    <thead><tr><th>UI</th><th>Studio path</th><th>Required children</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Quests</td>
+        <td><code>ReplicatedStorage.Assets.Gui.MainGui.Windows.Quests</code></td>
+        <td>DailyTab, WeeklyTab, QuestList (5–7 cells), ClaimAll, FreezeTokenCount, ResetTimer</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>ProfileTemplate</h2>
+  <pre><code>Quests = {
+  Daily = {},
+  Weekly = {},
+  ClaimedAt = {},
+  FreezeTokens = 0,
+  Streak = 0,
+  LastClaimDay = 0,
+},</code></pre>
+</div>
+
+<div class="card">
+  <h2>Files to create / modify</h2>
+  <ul>
+    <li>New: <code>ReplicatedStorage/Modules/QuestPool.luau</code></li>
+    <li>Modify / rename: <code>DailyChallenges.server.luau</code> → <code>QuestManager.server.luau</code></li>
+    <li>New UI: <code>Windows.Quests</code> + <code>QuestsUI.client.luau</code> controller</li>
+  </ul>
+</div>

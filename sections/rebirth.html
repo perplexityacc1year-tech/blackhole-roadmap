@@ -1,0 +1,145 @@
+<header class="page">
+  <h1>Rebirth</h1>
+  <div class="meta">Track R. Trigger: Level 50. Resets arena rank, keeps pets, unlocks new tier of pets + permanent multiplier.</div>
+</header>
+
+<div class="card">
+  <h2>Reset / keep on rebirth</h2>
+  <div class="grid two">
+    <div>
+      <h3>Reset</h3>
+      <ul>
+        <li>TotalScore → 0</li>
+        <li>Level → 1</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Keep</h3>
+      <ul>
+        <li>Diamonds, PetCoins</li>
+        <li>Pets (level + variant), Skins</li>
+        <li>BestSize, MaxStreak</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card warn">
+  <h2>Hard rule</h2>
+  <p>Each rebirth must unlock <b>something qualitatively new</b>, not just more multiplier. Players need to feel a new POWER, not a bigger number. R1–R10 below all carve out distinct unlocks AND lean into the scale fantasy.</p>
+  <p style="color:var(--ink-dim);font-size:12.5px;margin-top:6px">"Skip a tier per rebirth" is the central mechanic. R8 starts every run already at Structure tier — runs feel fundamentally different at each rebirth, not "same run + bigger multipliers".</p>
+</div>
+
+<div class="card">
+  <h2>Rebirth ladder</h2>
+  <div class="grid two">
+    <div class="rebirth-card">
+      <div class="lvl">1<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">Skip Pebble tier (T1) — spawn at Object</div>
+        <div class="mults">+1 pet slot (2 total)</div>
+      </div>
+      <div class="badge-wrap">+5% / +5%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">2<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">Skip Object (T2) — spawn at Vehicle</div>
+        <div class="mults">+1 pet slot (3) + 4th daily quest</div>
+      </div>
+      <div class="badge-wrap">+10% / +10%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">3<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">Cosmic Hatchling Egg unlocked (5,000 PC, planet-themed pool)</div>
+      </div>
+      <div class="badge-wrap">+15% / +15%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">4<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">Galactic Map (Map3) access</div>
+        <div class="mults">+1 pet slot (4)</div>
+      </div>
+      <div class="badge-wrap">+20% / +20%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">5<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">Rebirth Aura — orbit ring visible to others. Skip Vehicle (T3).</div>
+      </div>
+      <div class="badge-wrap">+25% / +25%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">6<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">Tier-Drain Passive — drain 1%/s mass from objects ≥ 3 tiers below</div>
+      </div>
+      <div class="badge-wrap">+30% / +30%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">7<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">+1 pet slot (5). +1% Shiny hatch chance.</div>
+      </div>
+      <div class="badge-wrap">+35% / +35%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">8<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">Skip Building (T4) — spawn at Structure tier</div>
+      </div>
+      <div class="badge-wrap">+40% / +40%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">10<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">+1 pet slot (6, CAP). +0.05% Mythic hatch chance.</div>
+      </div>
+      <div class="badge-wrap">+50% / +50%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">12<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">Devour Echo — devour cinematic triggers 50-stud passive pull burst</div>
+      </div>
+      <div class="badge-wrap">+60% / +60%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">15<small>rebirth</small></div>
+      <div class="body">
+        <div class="unlock">Prestige Title — Devourer / Voidlord / Annihilator / Galactic / Singularity</div>
+      </div>
+      <div class="badge-wrap">+75% / +75%</div>
+    </div>
+    <div class="rebirth-card">
+      <div class="lvl">20+<small>whale lane</small></div>
+      <div class="body">
+        <div class="unlock">+5% all mults per rebirth, no new slots</div>
+      </div>
+      <div class="badge-wrap">uncapped</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>R2 — RebirthManager</h2>
+  <p>New file: <code>ServerScriptService/Modules/RebirthManager.luau</code></p>
+  <p>API:</p>
+  <ul>
+    <li><code>canRebirth(player)</code></li>
+    <li><code>executeRebirth(player)</code></li>
+    <li><code>getMultipliers(player)</code> — applied in <code>DiamondManager</code> + <code>PetManager.getEquippedMultipliers()</code></li>
+  </ul>
+  <p>ProfileTemplate additions:</p>
+  <pre><code>Rebirths = 0,
+RebirthAuraColor = "",
+PrestigeTitle = "",</code></pre>
+  <p>New UI: <code>StarterGui.RebirthPrompt</code> — confirm screen with full preview of what's lost / kept / gained.</p>
+</div>
+
+<div class="card">
+  <h2>R3 — Rebirth cinematic</h2>
+  <p>2-second player implosion → expand → new rebirth aura color appears (orbit ring around player visible to others). Fires Firebase <code>rebirth {newCount, runtime}</code> event.</p>
+</div>

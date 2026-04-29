@@ -1,0 +1,205 @@
+<header class="page">
+  <h1>Pets</h1>
+  <div class="meta">Track P. Retention foundation + combat toolkit. Pets aren't just multipliers — abilities are how you fight bosses.</div>
+</header>
+
+<div class="card note">
+  <h2>Pets do two jobs now</h2>
+  <ul>
+    <li><b>Passive multipliers</b> (mass, pull radius, diamonds, PetCoins) — same as before</li>
+    <li><b>Combat abilities</b> — your only ranged options against bosses. Dash, Slow Field, Mass Drain, Singularity Snap, etc.</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px">Pet collection now has a build-crafting layer. Different pet kits produce different boss speedrun times. Players go back to the egg pad to fill gaps in their combat toolkit, not just for bigger multipliers.</p>
+</div>
+
+<div class="card">
+  <h2>Tier ladder — 60 pets at launch</h2>
+  <table>
+    <thead><tr><th>Tier</th><th>Count</th><th>Multiplier range</th><th>Drop rate</th><th>Visual identity</th></tr></thead>
+    <tbody>
+      <tr><td>Common</td><td class="num">20</td><td>1.0× – 1.5×</td><td class="num">60%</td><td>Standard</td></tr>
+      <tr><td>Uncommon</td><td class="num">15</td><td>1.5× – 2.5×</td><td class="num">25%</td><td>Subtle glow</td></tr>
+      <tr><td>Rare</td><td class="num">12</td><td>2.5× – 4×</td><td class="num">10%</td><td>Particle aura</td></tr>
+      <tr><td>Epic</td><td class="num">8</td><td>4× – 7×</td><td class="num">4%</td><td>Trail + sound</td></tr>
+      <tr><td>Legendary</td><td class="num">4</td><td>7× – 12×</td><td class="num">0.9%</td><td>Full FX + emote</td></tr>
+      <tr><td>Mythic (Huge)</td><td class="num">1 + rotating</td><td>12× – 25×</td><td class="num">0.1%</td><td>Cinematic + global ticker</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Variants — multiplicative roll on every hatch</h3>
+  <table>
+    <thead><tr><th>Variant</th><th>Chance</th><th>Multiplier bonus</th><th>Restriction</th></tr></thead>
+    <tbody>
+      <tr><td>Shiny</td><td class="num">1 / 40</td><td>+25%</td><td>any</td></tr>
+      <tr><td>Golden</td><td class="num">1 / 200</td><td>+75%</td><td>any</td></tr>
+      <tr><td>Rainbow</td><td class="num">1 / 1000</td><td>+200%</td><td>Legendary+ only</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--ink-mute);font-size:12px">60 pets × 4 roll states = 240 collectibles. Trading economy substrate without shipping trading at launch.</p>
+</div>
+
+<div class="card">
+  <h2>Eggs &amp; PetCoin economy</h2>
+  <table>
+    <thead><tr><th>Egg</th><th>Cost</th><th>Pool</th></tr></thead>
+    <tbody>
+      <tr><td>Starter</td><td>Free 1×/24h, then 50 PC</td><td>C 80 / U 20</td></tr>
+      <tr><td>Standard</td><td>500 PC or 25 Diamonds</td><td>C 40 / U 35 / R 20 / E 5</td></tr>
+      <tr><td>Premium</td><td>2,500 PC or 199 R$</td><td>U 30 / R 40 / E 25 / L 4 / M 1</td></tr>
+      <tr><td>Limited (7-day rotation)</td><td>99 R$</td><td>Exclusive cosmetic skins, never re-issued</td></tr>
+    </tbody>
+  </table>
+
+  <h3>PetCoin earn rate (tune in soft-launch)</h3>
+  <ul>
+    <li>1 PC per 1,000 score in arena</li>
+    <li>+1 per kill, +5 per devour, +25 per Mythic visualization, +50 per Pulse complete</li>
+    <li>Daily login chain pays escalating PC</li>
+    <li>Quest rewards in PC</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12px">Target: a 10-min session earns 200–400 PC → 4–8 standard hatches/day.</p>
+</div>
+
+<div class="card">
+  <h2>Pet equip slots</h2>
+  <table>
+    <thead><tr><th>State</th><th>Slots</th></tr></thead>
+    <tbody>
+      <tr><td>Start</td><td class="num">1</td></tr>
+      <tr><td>Rebirth 1</td><td class="num">2</td></tr>
+      <tr><td>Rebirth 2</td><td class="num">3</td></tr>
+      <tr><td>Rebirth 4</td><td class="num">4</td></tr>
+      <tr><td>Rebirth 7</td><td class="num">5</td></tr>
+      <tr><td>Rebirth 10 (cap)</td><td class="num">6</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--ink-mute);font-size:12px">Each equipped pet shows as a small orbiting model around the player. Reuse <code>PlayerScaling.luau</code> for size; new module <code>PetVisualController.luau</code> handles orbit math.</p>
+</div>
+
+<div class="card">
+  <h2>P5 — Pet abilities (Epic+ only)</h2>
+  <p>Tappable active ability with cooldown. All abilities revolve around tier manipulation. Numbered HUD buttons; mobile = long-press the pet to activate.</p>
+  <div class="grid two">
+    <div class="ability-card">
+      <div class="head"><span class="name">Gravity Crush</span><span class="cd">CD 75s · 5s</span></div>
+      <div class="tier">Epic</div>
+      <div class="desc">Pull range expands to consume objects <b>one tier above</b> your current size.</div>
+    </div>
+    <div class="ability-card">
+      <div class="head"><span class="name">Tier Skip</span><span class="cd">CD 120s</span></div>
+      <div class="tier">Legendary</div>
+      <div class="desc"><b>Damage boost</b> on your next chew — finishes an above-ratio object as if it were below-ratio.</div>
+    </div>
+    <div class="ability-card">
+      <div class="head"><span class="name">Cosmic Inhale</span><span class="cd">CD 90s · 5s</span></div>
+      <div class="tier">Epic</div>
+      <div class="desc">+100% pull radius for 5s, planetary-tier objects only.</div>
+    </div>
+    <div class="ability-card">
+      <div class="head"><span class="name">Tier Lock</span><span class="cd">CD 150s</span></div>
+      <div class="tier">Mythic</div>
+      <div class="desc"><b>Ignore minRatio</b> on your next 3 chews — can damage anything regardless of size, including objects normally too big to touch.</div>
+    </div>
+    <div class="ability-card">
+      <div class="head"><span class="name">Mass Drain</span><span class="cd">CD 90s · 6s</span></div>
+      <div class="tier">Legendary</div>
+      <div class="desc">Passively absorb mass from all objects within 50 studs that are 1+ tier below you.</div>
+    </div>
+    <div class="ability-card">
+      <div class="head"><span class="name">Implode</span><span class="cd">CD 75s · 2s</span></div>
+      <div class="tier">Epic — defensive</div>
+      <div class="desc">2s invulnerability + 25-stud knockback ring.</div>
+    </div>
+    <div class="ability-card">
+      <div class="head"><span class="name">Singularity Snap</span><span class="cd">CD 240s · 3s</span></div>
+      <div class="tier">Mythic — ultimate</div>
+      <div class="desc">Collapse 100-stud radius — all objects within get pulled and tier-clamped to your size + 1. Deals 35K boss damage.</div>
+    </div>
+    <div class="ability-card">
+      <div class="head"><span class="name">Dash</span><span class="cd">CD 30s · instant</span></div>
+      <div class="tier">Common+ (NEW — combat utility)</div>
+      <div class="desc">Short blink in your movement direction. <b>Dodge boss attacks.</b> Essential for surviving telegraphed attacks at low size.</div>
+    </div>
+    <div class="ability-card" style="grid-column:1/-1">
+      <div class="head"><span class="name">Slow Field</span><span class="cd">CD 90s · 5s</span></div>
+      <div class="tier">Rare+ (NEW — combat debuff)</div>
+      <div class="desc">Place a 30-stud AOE on the ground. Boss attacks inside the field are <b>50% slower</b>, easier to dodge. Lingers regardless of player position.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Boss damage values per ability (first-pass, tune in soft launch)</h2>
+  <table>
+    <thead><tr><th>Ability</th><th>Boss damage</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td>Touch (default)</td><td class="num">5K / sec contact</td><td>melee</td></tr>
+      <tr><td>Gravity Crush</td><td class="num">8K</td><td>melee burst</td></tr>
+      <tr><td>Cosmic Inhale</td><td class="num">12K</td><td>ranged</td></tr>
+      <tr><td>Mass Drain</td><td class="num">3K / sec × 6s = 18K</td><td>DoT</td></tr>
+      <tr><td>Tier Skip</td><td class="num">— (boost next chew, not direct damage)</td><td>buff</td></tr>
+      <tr><td>Tier Lock</td><td class="num">— (ignore minRatio next 3 chews)</td><td>buff</td></tr>
+      <tr><td>Implode</td><td class="num">5K + 2s invuln</td><td>defensive</td></tr>
+      <tr><td>Singularity Snap</td><td class="num">35K</td><td>ultimate</td></tr>
+      <tr><td>Dash</td><td class="num">— (movement, no damage)</td><td>movement</td></tr>
+      <tr><td>Slow Field</td><td class="num">— (debuff boss attacks, no damage)</td><td>utility</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--ink-dim);font-size:12.5px">Map 2 mini-boss has 500K HP. A balanced kit (touch + 2–3 abilities on rotation) clears in ~2–3 minutes at intended size. All values tunable in soft launch.</p>
+</div>
+
+<div class="card">
+  <h2>P6 — Pet leveling (1–100)</h2>
+  <ul>
+    <li>XP earned passively while equipped (% of arena score)</li>
+    <li>Each level: +0.5% to base multipliers</li>
+    <li><b>L25:</b> Shiny outline glow unlocks (visual flex even on Common pets)</li>
+    <li><b>L50:</b> Particle aura</li>
+    <li><b>L100:</b> Trail + permanent +25% multiplier</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12px">Solves "all my Commons are useless" — every pet has a 100-level grind so first-week players have something to do with starter eggs.</p>
+</div>
+
+<div class="card">
+  <h2>P7 — UI contract</h2>
+  <table>
+    <thead><tr><th>UI</th><th>Studio path</th><th>Required children</th></tr></thead>
+    <tbody>
+      <tr><td>Pet Inventory</td><td><code>ReplicatedStorage.Assets.Gui.MainGui.Windows.Pets</code></td><td>PetGrid, EquipSlots (3–6), Filters, LockButton, DeleteButton, LevelBar per cell</td></tr>
+      <tr><td>Egg Hatching</td><td><code>...Windows.Eggs</code></td><td>EggDisplays (3+), BuyButton (1× / 10× / 100×), HatchAnimation Frame</td></tr>
+      <tr><td>Hatch Reveal</td><td><code>StarterGui.HatchReveal</code></td><td>EggCrack, PetReveal, RarityFlash, VariantBadge, MultiResults grid</td></tr>
+      <tr><td>Mass Hatch (10× / 100×)</td><td><code>StarterGui.MassHatchReveal</code></td><td>Grid, BestPet, Summary, KeepAllButton, AutoLockRare</td></tr>
+      <tr><td>Lobby Egg Models</td><td><code>Workspace.Lobby.EggIsland</code></td><td>3+ giant egg models with ProximityPrompt per egg</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--ink-dim);font-size:12px"><b>Build rule:</b> Build the UI in Studio first (create the ScreenGui / Frames / Buttons as Instances). Scripts then reference and drive it. Never construct UI Instances inside gameplay scripts at runtime.</p>
+  <p style="color:var(--ink-dim);font-size:12px"><b>UX rule:</b> Mass-hatch must offer 1× / 10× / 100×. Players who can't 100×-hatch in 10 seconds will not stick.</p>
+  <p style="color:var(--ink-dim);font-size:12px"><b>UX rule:</b> Don't show pet inventory before first hatch. First-hatch wonder is highest-ROI moment in the game.</p>
+</div>
+
+<div class="card">
+  <h2>P8 — Auto-Hatch gamepass · 99 R$</h2>
+  <p>When toggled, automatically purchases &amp; opens the player's selected egg every <b>2 seconds</b> while standing on the egg pad. Stops if PetCoins run out. Highest-ARPU monetization mechanic — must ship at launch.</p>
+</div>
+
+<div class="card">
+  <h2>P9 — Mythic hatch global spectacle</h2>
+  <p>Every Mythic hatch fires:</p>
+  <ul>
+    <li>Server-side broadcast via <code>MessagingService</code> to all servers' GlobalTicker</li>
+    <li>Local cinematic: 4-second screen darken, viewport orbit, pet model spin, full-screen pet reveal — reuse F2 Tier-Breakthrough cam patterns</li>
+    <li>All players within 100 studs of the hatcher (in lobby) see a beam-of-light VFX overhead</li>
+    <li>Fires <code>mythic_hatch</code> Firebase event (analytics + ad creative source)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Files to create</h2>
+  <ul>
+    <li><code>ReplicatedStorage/Modules/PetsData.luau</code></li>
+    <li><code>ServerScriptService/Modules/PetManager.luau</code></li>
+    <li><code>ServerScriptService/Modules/EggSystem.luau</code></li>
+    <li><code>ReplicatedStorage/Modules/PetVisualController.luau</code></li>
+    <li><code>ReplicatedStorage/Modules/PetAbilities.luau</code> — includes Dash + Slow Field + boss damage values</li>
+  </ul>
+</div>
