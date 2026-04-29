@@ -47,6 +47,7 @@ Quests = {
   FreezeTokens = 0,
   Streak = 0,
   LastClaimDay = 0,
+  D7RewardClaimed = false,   -- milestone: day-7 streak → Rare pet + Premium Egg
 },
 
 -- MATERIALS (boss drops, gates map progression)
@@ -71,7 +72,6 @@ RobuxSpent = 0,</code></pre>
     <li><code>EggHatchEvent</code> — server → client cinematic trigger</li>
     <li><code>QuestEvent</code> — actions: claim / refresh</li>
     <li><code>RebirthEvent</code></li>
-    <li><code>SpectateEvent</code> — actions: start / switch / cheer / continueRun (PvE — watch boss attempts, not PvP)</li>
     <li><code>BossEvent</code> — actions: spawn / attack / hit / kill / retreat / materialDrop</li>
     <li><code>MaterialEvent</code> — actions: granted / spent / inventoryUpdate</li>
   </ul>
@@ -113,11 +113,6 @@ RobuxSpent = 0,</code></pre>
   <ul>
     <li><code>ReplicatedStorage/Modules/QuestPool.luau</code></li>
     <li><code>ServerScriptService/QuestManager.server.luau</code> (renames + replaces <code>DailyChallenges.server.luau</code>)</li>
-  </ul>
-
-  <h3>Spectator (PvE)</h3>
-  <ul>
-    <li><code>ServerScriptService/SpectateManager.server.luau</code></li>
   </ul>
 
   <h3>Bosses + Combat</h3>
@@ -201,9 +196,6 @@ StartAtTier = false,          -- if true, runs always start at TierSkipCap</code
     <li><code>quest_claimed {questId, runtimeMinutes}</code></li>
     <li><code>quest_expired {questId, progress}</code></li>
     <li><code>freeze_token_burned {streakSaved}</code></li>
-    <li><code>spectator_engaged {targetUserId, secondsBeforeLobby}</code></li>
-    <li><code>spectator_avenged {targetUserId, runtimeBeforeRespawn}</code></li>
-    <li><code>cheer_sent</code> / <code>cheer_received</code></li>
   </ul>
 
   <h3>Tier breakthrough</h3>

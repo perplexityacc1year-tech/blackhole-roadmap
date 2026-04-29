@@ -74,7 +74,6 @@
     <li class="star">R1 / R2 RebirthManager + UI prompt + cinematic</li>
     <li class="star">Q1 / Q2 QuestPool + QuestManager (replaces DailyChallenges)</li>
     <li>Q3 Freeze tokens + streak engine</li>
-    <li>V1 / V2 SpectateManager + HUD — <b>PvE only</b> (watch boss attempts, "Continue Their Run")</li>
     <li>B2 Run-Resume + product</li>
     <li>E2 Rewarded Video Revive (3rd button on death screen)</li>
   </ul>
@@ -82,11 +81,9 @@
 </div>
 
 <div class="sprint">
-  <div class="head"><h3>Sprint 5 — Cross-server + monetization skeleton</h3><span class="week">Week 5</span></div>
+  <div class="head"><h3>Sprint 5 — Monetization skeleton</h3><span class="week">Week 5</span></div>
   <ul>
     <li>E5 MemoryStore Global Leaderboard (cut over from polling)</li>
-    <li>E6 MessagingService EventBus + GlobalTicker UI (Mythic hatches + first-ever boss kills)</li>
-    <li class="star">Boss Speedrun Leaderboards — per-boss, weekly resets</li>
     <li>B4 PB Chase Bar</li>
     <li>B5 Sub-bracket leaderboard tabs</li>
     <li class="star">C2 Season Pass (50-tier ladder, 499 R$ / 299 R$ catch-up; XP from arena + pets + rebirth + quests + boss kills)</li>
@@ -94,7 +91,8 @@
     <li>E2b Rewarded Video Daily Spin</li>
     <li class="star">P8 Auto-Hatch gamepass (99 R$)</li>
   </ul>
-  <div class="verify"><b>Verify:</b> Two-server playtest. Mythic hatch in server A → server B's GlobalTicker shows it within 5s. First boss kill broadcast fires. Boss Speedrun LB updates. Sub purchase succeeds. Auto-hatch hatches every 2s on egg pad.</div>
+  <div class="note" style="font-size:12px;color:var(--ink-dim);margin-top:8px">⏳ <b>Deferred to post-launch:</b> Cross-server GlobalTicker (E6 MessagingService broadcast) · Boss Speedrun Leaderboards — add after bosses are live and telemetry validates engagement.</div>
+  <div class="verify"><b>Verify:</b> Sub purchase succeeds. Auto-hatch hatches every 2s on egg pad. LB updates on score change. Season XP increments on arena / quest / rebirth events.</div>
 </div>
 
 <div class="sprint">
@@ -126,7 +124,9 @@
   <div class="head"><h3>Sprint 8 — Ad burn + live ops + Map 3 planning</h3><span class="week">Week 8</span></div>
   <ul>
     <li class="star">Release ad spend (60% Sponsored / 25% Search / 15% Immersive) — boss-fight creatives lead</li>
-    <li>Schedule recurring live-ops: weekly LB reset (Mon 00:00 UTC), weekly featured egg, weekly Boss Speedrun ladder reset, bi-weekly limited skin, monthly pet drop</li>
+    <li>Schedule recurring live-ops: weekly LB reset (Mon 00:00 UTC), weekly featured egg, bi-weekly limited skin, monthly pet drop</li>
+    <li>Ship Cross-server GlobalTicker (E6 MessagingService — Mythic hatches + first-ever boss kills)</li>
+    <li>Ship Boss Speedrun Leaderboards — per-boss, weekly resets</li>
     <li class="star"><b>Map 3 planning starts.</b> Re-discuss based on launch telemetry — galactic whale, 2–3 bosses, universe-secret arc framing, tier 6–10 content. Author specs for v4.1.</li>
   </ul>
 </div>
@@ -141,7 +141,7 @@
     <li><b>Map 2 portal:</b> requires no material — open from start. Player walks through, lands in Map 2.</li>
     <li><b>First boss attempt:</b> player approaches boss arena, sees retreat portal at the back. Engages boss. Touch = both sides damage. Boss telegraphs Lash (red ring) and Spit (3 projectiles). Pet abilities castable on boss. Score visibly drops on hit. Kill boss → material banks instantly.</li>
     <li><b>Map 3 portal:</b> shows locked icon. Material unlocks it (when Map 3 ships).</li>
-    <li><b>Death:</b> Run-Resume (free / paid / ad). Decline → Spectate? Watch friend's boss attempt, send Cheer (small PC reward to both), tap "Continue Their Run."</li>
+    <li><b>Death:</b> Run-Resume (free / paid / ad). Decline → return to lobby.</li>
     <li><b>Lobby return:</b> PetCoins paid. Materials banked. Hatch new egg → reveal cinematic. Mythic? Full-screen + global ticker broadcast. Daily quest progress visible.</li>
     <li><b>Subscription / SKU flow:</b> Try to buy 199 R$+ SKU → Plus upsell fires once. Buy Starter Pack → guaranteed Rare pet hatched immediately.</li>
     <li><b>Cross-server:</b> Trigger Mythic in server A — server B's GlobalTicker shows it within 5s. First boss kill broadcasts to all servers.</li>
