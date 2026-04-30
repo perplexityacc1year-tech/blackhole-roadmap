@@ -63,7 +63,7 @@
     <li>Player physics size stays as a regular float for perf. BigNum is for score / economy / leaderboards only.</li>
     <li>Multipliers and comparisons go through BigNum API. One-time codebase pass.</li>
   </ul>
-  <p style="color:var(--ink-dim);font-size:12.5px">Set up in Sprint 0 alongside ProfileTemplate. DataStore migration: existing numeric scores convert to BigNum on first load.</p>
+  <p style="color:var(--ink-dim);font-size:12.5px">Set up alongside ProfileTemplate v4 (see <a href="#v1-0/plumbing">v1.0 plumbing</a>). DataStore migration: existing numeric scores convert to BigNum on first load.</p>
 </div>
 
 <div class="card warn">
@@ -77,9 +77,9 @@
     <li><code>WaitForChild()</code> always with timeout. <code>task.wait()</code> / <code>task.spawn()</code> — never bare <code>wait()</code>.</li>
     <li>Each rebirth must unlock a <b>new power</b>, not just bigger numbers.</li>
     <li>Auto-Hatch ships at launch. Skipping it is the biggest monetization mistake.</li>
-    <li>Quests must include freeze tokens. Single missed day cratering D7 is the most common retention failure.</li>
+    <li>Quests must include freeze tokens. A single missed day cratering D7 is the most common retention failure.</li>
     <li>Don't show pet inventory before first hatch. First-hatch wonder is the highest-ROI moment in the game.</li>
-    <li>No trading at launch. Trading ships 4–6 weeks later.</li>
+    <li>No trading at launch. Trading ships in v2.0 once D7 retention is proven.</li>
     <li><b>Boss damage is flat per-boss</b>, not scaled to player size.</li>
   </ul>
 </div>
@@ -94,7 +94,7 @@
     </div>
     <div class="card note" style="margin:0">
       <h2><a href="#v1-1">v1.1 — Monetization</a></h2>
-      <p>Auto-hatch pass · Season Pass · Starter Pack · Weekend +50% · Plus upsell · OfferSlot · dupe converter. Ships 1–2 weeks after ads.</p>
+      <p>Auto-hatch pass · Season Pass · Starter Pack · Weekend +50% · Plus upsell · OfferSlot · dupe converter. Ships once v1.0 retention is real.</p>
     </div>
     <div class="card note" style="margin:0">
       <h2><a href="#v1-2">v1.2 — Live Ops</a></h2>
