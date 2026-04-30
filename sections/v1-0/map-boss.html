@@ -1,0 +1,132 @@
+<div class="card note">
+  <h2>The first boss = the moment v1.0 lives or dies</h2>
+  <p>Map 2 is already mostly built. Mini-boss is the gap. Map 2 is the first time the game stops being "consume" and becomes "consume + fight" — the moment retention either jumps or doesn't.</p>
+</div>
+
+<div class="card">
+  <h2>Map 2 — revamp scope</h2>
+  <table>
+    <tbody>
+      <tr><td>Intended size</td><td class="num">T4 – T6 (~100K to ~50M)</td></tr>
+      <tr><td>Verb</td><td>Consume + first combat (mini-boss at end)</td></tr>
+      <tr><td>Bosses</td><td>1 mini-boss</td></tr>
+      <tr><td>Material drop</td><td>Tier-3 Material — unlocks Map 3 portal (when v3.0 ships)</td></tr>
+      <tr><td>Style</td><td>Lego cartoony, matching Map 1</td></tr>
+    </tbody>
+  </table>
+  <h3>Revamp items</h3>
+  <ul>
+    <li>Density pass — add more T4–T6 objects so the map feels populated and worth exploring</li>
+    <li>Boss arena placement — clearly marked zone at one end (glowing portal / dome)</li>
+    <li>Material HUD integration — make the material drop feel earned</li>
+    <li>Visual differentiation from Map 1 — same style, different palette / theme</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Mini-boss — full spec</h2>
+  <h3>Tuning</h3>
+  <table>
+    <tbody>
+      <tr><td>Intended player size</td><td class="num">80K – 250K</td></tr>
+      <tr><td>Boss HP</td><td class="num">500K</td></tr>
+      <tr><td>Realistic kill time (in-range)</td><td class="num">2–3 min</td></tr>
+      <tr><td>Realistic kill time (way over-leveled)</td><td class="num">&lt; 30s</td></tr>
+      <tr><td>Drops</td><td>1× Tier-3 Material</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Attacks</h3>
+  <table>
+    <thead><tr><th>Attack</th><th>Range</th><th>Damage</th><th>Telegraph</th></tr></thead>
+    <tbody>
+      <tr><td>Lash</td><td>Close (within 30 studs)</td><td class="num">30K score</td><td>1.5s windup with red ring on ground</td></tr>
+      <tr><td>Spit</td><td>Long range, 3 projectiles</td><td class="num">8K each</td><td>0.8s aim arc, dodge sideways</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Behavior</h3>
+  <ul>
+    <li>Roams the boss arena. Approaches the player. Cycles between Lash and Spit based on range.</li>
+    <li><b>Enrage:</b> after 30s of no melee contact, +50% damage and faster movement. Prevents kiting.</li>
+    <li><b>Retreat portal</b> at arena edge — walk through, boss disengages, you keep current score.</li>
+  </ul>
+</div>
+
+<div class="card warn">
+  <h2>Hard rule — boss damage is flat, not size-scaled</h2>
+  <p>Each boss is tuned for its map's intended size range. <b>Right size = tense fight.</b> <b>Way above = trivial.</b> <b>Way below = crushed, retreat, grow.</b></p>
+  <p style="color:var(--ink-dim);font-size:12.5px">A 100M player at the Map 2 mini-boss is supposed to one-shot it. They're already past Map 2. The fight is a victory lap to grab the material gate.</p>
+</div>
+
+<div class="card">
+  <h2>Core combat loop</h2>
+  <ul>
+    <li><b>Player → Boss:</b> Touch boss = chew its HP at <code>5K / sec</code> contact. Pet abilities deal additional flat damage (Gravity Crush 8K, Singularity Snap 35K, Mass Drain DoT, etc.).</li>
+    <li><b>Boss → Player:</b> Boss attacks reduce your <b>score</b> (= your size). You shrink visibly when hit. No separate HP bar — score is your HP.</li>
+    <li><b>End state:</b> Boss HP → 0 = victory + material drop. Your score → 0 = death (back to lobby with what materials/PetCoins you had banked).</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Anti-cheese rules</h2>
+  <ul>
+    <li><b>Stalling</b> — pet ability cooldowns (75–240s) prevent infinite ranged kiting. Enrage timer forces melee commitments.</li>
+    <li><b>Death cascade</b> — retreat portal at arena edge always available. Player can opt out before losing everything.</li>
+    <li><b>Stat-check trivialization for whales</b> — accepted by design. Whales are past this content; they're there for the material gate, not the fight.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Materials at v1.0 — keys, not an economy</h2>
+  <p>Materials are <b>scarce and earned</b>. Boss drops only — no purchase path. Boss kill = guaranteed 1 material (no RNG). Banked instantly, can't be lost in a death.</p>
+  <table>
+    <thead><tr><th>Material</th><th>Source</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Tier-3 Material</td><td>Map 2 mini-boss kill</td><td>Unlocks Map 3 portal (when v3.0 ships)</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--ink-mute);font-size:12.5px">No crafting tree. No multiple tiers. No materials economy. Just keys. Expansion <a href="#v3-0/map3">v3.0</a>.</p>
+</div>
+
+<div class="card">
+  <h2>Death state</h2>
+  <ul>
+    <li>Score hits 0 in a boss fight = sent to lobby</li>
+    <li>Materials and PetCoins earned <i>before</i> the fight stay banked</li>
+    <li>Score earned <i>during</i> the run is lost</li>
+    <li>Pet XP earned during the run is preserved (paid out per-eat, not per-run)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Boss VFX scaling (mobile FPS)</h2>
+  <ul>
+    <li>Quality tier 1–2 (PC, high-end mobile): full FX — telegraphs, particles, screen shake, threshold sheds on boss HP, cinematic camera</li>
+    <li>Quality tier 3: telegraph rings simplified, fewer particles, camera shake reduced</li>
+    <li>Quality tier 4–5 (low-end mobile): pet ranged abilities show as single particle line, threshold sheds collapse to one burst at 0%, no screen shake</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Boss death cinematic</h2>
+  <ul>
+    <li>Boss HP hits 0 → 1.5s slow-mo + FOV pull + camera orbit around boss</li>
+    <li>Boss model shed sequence collapses inward (reuses HP threshold-shed system)</li>
+    <li>Material drop spawns with golden particle trail, auto-pulled into player</li>
+    <li>"BOSS DEFEATED" banner across screen</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px">Second-most ad-creative-friendly footage in the game (after Mythic hatches). Cut clips during ad creative pass.</p>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li><code>ServerScriptService/Modules/BossManager.luau</code> — spawn, AI state machine, attack cycles, enrage, death</li>
+    <li><code>ReplicatedStorage/Modules/BossData.luau</code> — boss definitions (HP, attacks, telegraphs, drops)</li>
+    <li><code>ReplicatedStorage/Modules/CombatDamage.luau</code> — damage calc (player→boss, boss→player score, pet ability damage)</li>
+    <li><code>ReplicatedStorage/Modules/MaterialsData.luau</code> + <code>ServerScriptService/Modules/MaterialsManager.luau</code></li>
+    <li>New remote: <code>BossEvent</code> — actions: spawn / attack / hit / kill / retreat</li>
+    <li>New remote: <code>MaterialEvent</code> — actions: granted / spent / inventoryUpdate</li>
+  </ul>
+</div>

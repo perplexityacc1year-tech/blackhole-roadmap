@@ -1,10 +1,10 @@
-<header class="page">
-  <h1>Quests</h1>
-  <div class="meta">Track Q. Replaces existing DailyChallenges with a quest pool engine. 23-hour soft-reset.</div>
-</header>
+<div class="card note">
+  <h2>Why quests + D7 + freeze tokens ship together</h2>
+  <p><b>Quests</b> = short-term goal so a session has direction (extends average session). <b>D7 milestone</b> = concrete 7-day target visible from day 1 (drives D7 retention). <b>Freeze tokens</b> = single missed day doesn't crater the streak. All three are one feature, not three.</p>
+</div>
 
 <div class="card">
-  <h2>Q1 — Quest pool</h2>
+  <h2>Quest pool</h2>
   <p>New file: <code>ReplicatedStorage/Modules/QuestPool.luau</code> — 30+ quest definitions, weighted by difficulty.</p>
   <p>Modify: <code>DailyChallenges.server.luau</code> → renamed <code>QuestManager.server.luau</code>. Old DataStore <code>DailyChallenges_v1</code> orphaned; new key <code>Quests_v2</code>.</p>
 
@@ -51,25 +51,26 @@
 </div>
 
 <div class="card">
-  <h2>Q2 — 23-hour soft-reset</h2>
+  <h2>23-hour soft-reset</h2>
   <p>Quests reset 23h after the player <b>CLAIMED</b> yesterday's quest, not at calendar midnight.</p>
   <p style="color:var(--ink-dim);font-size:12.5px"><b>Why 23h, not 24h:</b> Locks in two-sessions-per-day cadence — player trained to come back ~1h earlier each day. Standard PS99 / Blade Ball pattern.</p>
 </div>
 
-<div class="card">
-  <h2>Q2.5 — D7 Login Milestone Reward</h2>
+<div class="card note">
+  <h2>D7 Login Milestone Reward</h2>
   <p>On day 7 of any active streak, player receives a guaranteed <b>Rare pet</b> + <b>1× Premium Egg</b>. Displayed as a milestone banner in the quest UI — separate from the daily quest slate.</p>
-  <p style="color:var(--ink-dim);font-size:12.5px"><b>Why:</b> Gives a concrete 7-day target visible from day 1. Players who see "Rare pet in 6 days" on their first session have a reason to return. D30 reward deferred — validate D7 health first.</p>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Why:</b> Gives a concrete 7-day target visible from day 1. Players who see "Rare pet in 6 days" on their first session have a reason to return.</p>
+  <p style="color:var(--ink-mute);font-size:12px">D30 reward deferred to <a href="#v2-0/d30">v2.0</a> — validate D7 health first.</p>
 </div>
 
-<div class="card">
-  <h2>Q3 — Streak Freeze Tokens</h2>
+<div class="card warn">
+  <h2>Freeze tokens — non-negotiable</h2>
   <p>Player gets 1 freeze token per Sunday claim. Missing a day burns a token before breaking the streak.</p>
-  <p style="color:var(--ink-dim);font-size:12.5px"><b>Hard rule:</b> Don't ship Q1 / Q2 without freeze tokens. Single missed day cratering D7 is the most common Roblox retention failure.</p>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Hard rule:</b> Don't ship quests without freeze tokens. Single missed day cratering D7 is the most common Roblox retention failure.</p>
 </div>
 
 <div class="card">
-  <h2>Q4 — UI contract</h2>
+  <h2>UI contract</h2>
   <table>
     <thead><tr><th>UI</th><th>Studio path</th><th>Required children</th></tr></thead>
     <tbody>
@@ -91,14 +92,16 @@
   FreezeTokens = 0,
   Streak = 0,
   LastClaimDay = 0,
+  D7RewardClaimed = false,
 },</code></pre>
 </div>
 
 <div class="card">
-  <h2>Files to create / modify</h2>
+  <h2>Files</h2>
   <ul>
     <li>New: <code>ReplicatedStorage/Modules/QuestPool.luau</code></li>
-    <li>Modify / rename: <code>DailyChallenges.server.luau</code> → <code>QuestManager.server.luau</code></li>
+    <li>Rename / replace: <code>DailyChallenges.server.luau</code> → <code>QuestManager.server.luau</code></li>
     <li>New UI: <code>Windows.Quests</code> + <code>QuestsUI.client.luau</code> controller</li>
+    <li>New remote: <code>QuestEvent</code> — actions: claim / refresh</li>
   </ul>
 </div>

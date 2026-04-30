@@ -1,0 +1,58 @@
+<div class="card note">
+  <h2>The content drip</h2>
+  <p>Same loop, more reasons to play it. Same engineering hours per drop, way more player value than building new systems.</p>
+</div>
+
+<div class="card">
+  <h2>Featured egg rotation — weekly</h2>
+  <ul>
+    <li>1 pet per week gets <b>2× drop rate</b> in its native egg pool</li>
+    <li>Banner in lobby: "This week's featured pet"</li>
+    <li>Rotation handled server-side, no code change per drop — just config</li>
+    <li>Featured pet visible on the egg model itself in lobby (giant version of the model)</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Why weekly:</b> matches Pet Sim 99 cadence. Players check in weekly to chase the new boost. Pulls D1 → D7 retention up.</p>
+</div>
+
+<div class="card">
+  <h2>Limited skin drop — bi-weekly</h2>
+  <ul>
+    <li>1 new skin every 2 weeks. <b>Never re-issued.</b></li>
+    <li>Available for 7 days, then gone forever</li>
+    <li>Cost: 199–499 R$ depending on rarity tier</li>
+    <li>Visible in lobby on a rotating podium</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Why bi-weekly:</b> scarcity drives FOMO. A skin that's "available always" = no urgency. Per-2-week drop calendar trains players to log in to check the podium.</p>
+</div>
+
+<div class="card">
+  <h2>Monthly pet drop — 4-pet cohort</h2>
+  <ul>
+    <li>4 new pets every month, themed cohort (e.g. "Cosmic Animals", "Galactic Vehicles")</li>
+    <li>One exclusive variant per cohort (e.g. only-this-month Shiny version)</li>
+    <li>Added to the Premium Egg pool for that month</li>
+    <li>Stay in pool after the month ends, but the exclusive variant is gone</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Pipeline check:</b> you already have 60 pets. Verify the authoring path can ship 4 polished new pets per month within a week of work. If it can't, the pipeline is the bottleneck — fix before promising the cadence.</p>
+</div>
+
+<div class="card">
+  <h2>Gifting + invitee bonus</h2>
+  <ul>
+    <li>Players can gift purchased eggs / skins to friends</li>
+    <li>Gifter gets a small thank-you bonus (10% of gift value in PetCoins)</li>
+    <li>Invitee bonus: when a player you referred makes their first 99+ R$ purchase, you get a free Premium Egg</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px">K-factor lever. Cheap to build, compounds with content drops because players have something worth gifting.</p>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li><code>FeaturedEggManager.server.luau</code> — reads weekly config, applies 2× to rolls</li>
+    <li><code>LimitedSkinManager.server.luau</code> — drop windows, never-re-issue list</li>
+    <li><code>MonthlyDropManager.server.luau</code> — cohort pool injection</li>
+    <li><code>GiftingManager.server.luau</code> — gift validation, bonus payout</li>
+    <li>Lobby UI: rotating podium, featured-egg banner, gift dialog</li>
+  </ul>
+</div>

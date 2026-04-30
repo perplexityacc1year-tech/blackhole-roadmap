@@ -1,0 +1,43 @@
+<div class="card">
+  <h2>D30 milestone reward</h2>
+  <p>On day 30 of an active streak, player receives:</p>
+  <ul>
+    <li><b>Legendary pet</b> — guaranteed, unique to D30 (not in any egg pool)</li>
+    <li><b>Exclusive cosmetic aura</b> — D30-only, never re-issued for first 6 months</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px"><b>Profile flag:</b> <code>D30RewardClaimed</code> — additive to existing <code>Quests</code> table.</p>
+</div>
+
+<div class="card">
+  <h2>Multi-tier streak badges</h2>
+  <table>
+    <thead><tr><th>Day</th><th>Badge</th><th>Visibility</th></tr></thead>
+    <tbody>
+      <tr><td class="num">D7</td><td>Bronze flame icon next to name</td><td>Already shipped in v1.0 (D7 milestone)</td></tr>
+      <tr><td class="num">D14</td><td>Silver flame</td><td>Visible in lobby + leaderboard</td></tr>
+      <tr><td class="num">D21</td><td>Gold flame</td><td>Visible in lobby + leaderboard + arena nameplate</td></tr>
+      <tr><td class="num">D30</td><td>Cosmic flame + aura</td><td>Visible everywhere</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--ink-dim);font-size:12.5px">Badges persist as long as the streak is active. Streak break = badge revoked, has to be re-earned. Use freeze tokens to protect.</p>
+</div>
+
+<div class="card">
+  <h2>Freeze token economy tuning</h2>
+  <p>v1.0 ships with 1 freeze token per Sunday claim. v2.0 tunes based on observed data:</p>
+  <ul>
+    <li>If avg streak break is &lt; 7 days → tokens are too rare, increase grant rate</li>
+    <li>If avg streak break is &gt; 30 days but D14 attainment is low → players rely on tokens too much, decrease grant rate</li>
+    <li>Consider: 2 tokens/week for Season Pass owners (paid retention boost)</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px">All tuning via server config. No code change per tweak.</p>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li>Modify: <code>QuestManager.server.luau</code> — add D30 milestone path</li>
+    <li>New: <code>StreakBadgeManager.luau</code> — grants/revokes nameplate badges</li>
+    <li>Modify: lobby + leaderboard nameplate UI to render badges</li>
+  </ul>
+</div>

@@ -1,0 +1,70 @@
+<div class="card note">
+  <h2>The version that ships ads</h2>
+  <p>v1.0 fixes the 10-min drop-off before any ad spend. <b>8 player-facing features</b> + the plumbing they require. Every pillar earns its keep — none of it is filler.</p>
+  <p style="color:var(--ink-dim);font-size:12.5px;margin-top:6px">Each sub-tab above details one pillar. Click through to see the full spec for that piece.</p>
+</div>
+
+<div class="card">
+  <h2>Ship list</h2>
+  <ul>
+    <li class="star">Map 2 revamp + mini-boss (HP 500K, Lash + Spit, retreat portal, tuned 80K–250K)</li>
+    <li class="star">60 pets live + auto-hatch + egg pipeline</li>
+    <li class="star">UI revamp — chunky cartoony-stylish, mobile safe-area pass</li>
+    <li class="star">Pulses / abilities — gravity crush, cosmic inhale, singularity snap, dash, slow field</li>
+    <li class="star">Pull / tornado VFX revamp — the inhale is the visual identity</li>
+    <li class="star">Quests — 3 daily, 23h soft-reset, freeze tokens</li>
+    <li class="star">Day 7 login milestone — Rare pet + Premium Egg</li>
+    <li class="star">Rebirth — new power per tier, L50 trigger</li>
+  </ul>
+</div>
+
+<div class="card warn">
+  <h2>Required plumbing — not optional</h2>
+  <p>Ships in the <a href="#v1-0/plumbing">Plumbing</a> sub-tab. These aren't "features" — they're requirements for v1 to not embarrass us.</p>
+  <ul>
+    <li><b>Sprint 0 tech debt</b> — server clamp on UpdateSize, Hitbox.Touched leak, Nuke duplicate, <code>wait()</code> → <code>task.wait</code></li>
+    <li><b>ProfileTemplate v4 migration</b> — single commit, all v4 fields</li>
+    <li><b>BigNum library + suffix formatter</b> — score breaks past trillion otherwise</li>
+    <li><b>FTUE gate</b> — 5 steps, ends in forced first hatch</li>
+    <li><b>Materials as boss-drop keys</b> — no economy, just a key that unlocks the next map</li>
+    <li><b>Run-Resume + rewarded-video revive</b> — minimum monetization surface</li>
+    <li><b>FeelBus</b> — camera shake, hitstop, haptics, all gameplay events route through it</li>
+  </ul>
+</div>
+
+<div class="card success">
+  <h2>Gate to ship</h2>
+  <ul>
+    <li>Avg session ≥ 18 min in soft soak</li>
+    <li>FTUE complete ≥ 80%</li>
+    <li>Pet equip @ 24h ≥ 70%</li>
+    <li>First boss kill @ 24h ≥ 50%</li>
+    <li>Zero output-log errors on mobile sim, FPS ≥ 30 with InhaleLayer + boss VFX at quality tier 3</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>v1.0 launch targets — 28 days post-ship</h2>
+  <div class="grid four">
+    <div class="metric"><div class="label">Avg session</div><div class="value">18–22<small>min</small></div></div>
+    <div class="metric"><div class="label">SPUPD</div><div class="value">≥1.5</div></div>
+    <div class="metric"><div class="label">D1 retention</div><div class="value">≥30<small>%</small></div></div>
+    <div class="metric"><div class="label">D7 retention</div><div class="value">≥12–15<small>%</small></div></div>
+    <div class="metric"><div class="label">D30 retention</div><div class="value">≥6<small>%</small></div></div>
+    <div class="metric"><div class="label">FTUE complete</div><div class="value">≥80<small>%</small></div></div>
+    <div class="metric"><div class="label">Pet equip @24h</div><div class="value">≥70<small>%</small></div></div>
+    <div class="metric"><div class="label">First boss @24h</div><div class="value">≥50<small>%</small></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Ad spend — initial $2,000 burn (ships with v1.0)</h2>
+  <table>
+    <thead><tr><th>Channel</th><th>Budget</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Sponsored Experiences</td><td class="num">$1,200 · 60%</td><td>Action / IO tag, mobile-weighted, $0.20–0.30 CPP. Boss-fight footage as primary creative.</td></tr>
+      <tr><td>Search Ads</td><td class="num">$500 · 25%</td><td>Keywords: eat, grow, blob, simulator, journey, boss</td></tr>
+      <tr><td>Immersive Ads</td><td class="num">$300 · 15%</td><td>In-world billboards for awareness</td></tr>
+    </tbody>
+  </table>
+</div>

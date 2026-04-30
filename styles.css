@@ -653,6 +653,62 @@ td.num{
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ==========================================================================
+   Version header + sub-tabs
+   ========================================================================== */
+
+.version-header{
+  margin-bottom:18px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+.version-header .version-eyebrow{
+  color:var(--gold);
+  font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.14em;
+  margin-bottom:6px;
+}
+.version-header h1{
+  margin:0;
+  font-size:var(--fs-xl);
+  font-weight:800;
+  letter-spacing:-0.02em;
+}
+
+.subtabs{
+  display:flex;flex-wrap:wrap;gap:4px;
+  margin-bottom:24px;
+  padding:5px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  position:sticky;top:0;
+  z-index:5;
+  backdrop-filter:blur(10px);
+}
+.subtabs .subtab{
+  display:inline-flex;align-items:center;
+  padding:8px 14px;
+  border-radius:7px;
+  font-size:13px;font-weight:500;
+  color:var(--ink-dim);
+  cursor:pointer;user-select:none;
+  border:1px solid transparent;
+  white-space:nowrap;
+  transition:all .14s ease;
+}
+.subtabs .subtab:hover{
+  color:var(--ink);
+  background:var(--surface-2);
+}
+.subtabs .subtab.active{
+  color:var(--ink);
+  background:var(--primary-bg);
+  border-color:var(--primary-line);
+  font-weight:600;
+  box-shadow:0 0 0 1px var(--primary-line) inset;
+}
+
+/* ==========================================================================
    Mobile
    ========================================================================== */
 
@@ -669,6 +725,12 @@ td.num{
   main.content{padding:24px 18px 60px}
   .gantt{grid-template-columns:120px repeat(8, minmax(40px,1fr));font-size:10px}
   .gantt .bar{font-size:9px;padding:2px 4px}
+  .subtabs{
+    overflow-x:auto;flex-wrap:nowrap;
+    -webkit-overflow-scrolling:touch;
+    position:static;
+  }
+  .subtabs .subtab{flex:0 0 auto}
 }
 
 /* ==========================================================================

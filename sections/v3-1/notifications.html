@@ -1,0 +1,90 @@
+<div class="card">
+  <h2>Toast banner system</h2>
+  <p>Banner slides in from the top of the screen, displays for 5 seconds, dismissable with a click or swipe.</p>
+  <ul>
+    <li>Single banner at a time — stacks queue if multiple fire close together</li>
+    <li>Banner has icon + title + 1-line message + optional action button</li>
+    <li>Click action button → routes to the relevant in-game UI (e.g. "Claim" → opens quest window)</li>
+    <li>Banners persist across map transitions (lobby ↔ Map 1/2/3)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Triggers — what fires a banner</h2>
+  <table>
+    <thead><tr><th>Event</th><th>Banner text</th><th>Action button</th></tr></thead>
+    <tbody>
+      <tr><td>Streak about to break (within 2h of expiry)</td><td>"Streak ends in 2h — keep your D[N] going!"</td><td>"Play"</td></tr>
+      <tr><td>Daily quest expiring (within 1h)</td><td>"Quest expires in 1h — claim now"</td><td>"Open Quests"</td></tr>
+      <tr><td>Weekend +50% live</td><td>"Weekend bonus active — +50% PetCoins"</td><td>"Play"</td></tr>
+      <tr><td>Friend hatched Mythic</td><td>"[Friend] hatched a Mythic [PetName]!"</td><td>"View"</td></tr>
+      <tr><td>New featured egg live</td><td>"This week's featured pet: [PetName]"</td><td>"Open Eggs"</td></tr>
+      <tr><td>Limited skin drop live</td><td>"Limited skin available now — gone in 7 days"</td><td>"View"</td></tr>
+      <tr><td>Top-10 LB position lost</td><td>"You dropped to #11 — climb back up?"</td><td>"View LB"</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Frequency rules</h2>
+  <ul>
+    <li><b>Max 2 banners per session</b> — hard cap, prevents spam</li>
+    <li><b>Min 60s between banners</b> — even if multiple events fire</li>
+    <li><b>Priority queue</b>: streak-about-to-break > quest-expiring > weekend-live > featured-egg > friend-events > LB-events</li>
+    <li>If a banner is dismissed, that event type won't fire again for 24h</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Player settings</h2>
+  <ul>
+    <li>Settings menu gets a "Notifications" section</li>
+    <li>Master toggle: all notifications on/off</li>
+    <li>Per-category toggles: streak / quests / events / friends / LB</li>
+    <li>Default: all on except friend-events (opt-in to avoid noise)</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px"><b>Why opt-in for friends:</b> kids' games have huge friend lists. Default-on means players see 50 Mythic alerts when their server populates. Opt-in keeps it intentional.</p>
+</div>
+
+<div class="card warn">
+  <h2>What's NOT in this version</h2>
+  <ul>
+    <li><b>Mobile push notifications</b> — Roblox's native re-engagement handles this. Don't rebuild the wheel.</li>
+    <li><b>Email notifications</b> — kids don't have email.</li>
+    <li><b>Cross-platform notifications</b> — out of scope, Roblox handles platform routing.</li>
+    <li><b>Promotional / marketing banners</b> — separate system, lives in OfferSlot. Toast banners are for time-sensitive in-game events only.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>UI</h2>
+  <table>
+    <thead><tr><th>UI</th><th>Studio path</th><th>Required children</th></tr></thead>
+    <tbody>
+      <tr><td>Toast Banner</td><td><code>StarterGui.ToastBanner</code></td><td>BannerFrame, Icon, Title, Message, ActionButton, DismissButton</td></tr>
+      <tr><td>Notification Settings</td><td><code>Windows.Settings.Notifications</code></td><td>MasterToggle, CategoryToggles, ResetDefaults</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li><code>ServerScriptService/Modules/NotificationManager.server.luau</code> — server-side trigger detection (streak expiry, quest expiry, friend events)</li>
+    <li><code>ToastBannerController.client.luau</code> — banner queue, display, dismiss</li>
+    <li><code>NotificationSettingsManager.luau</code> — per-player toggle state in ProfileTemplate</li>
+    <li>Modify ProfileTemplate: <code>NotificationSettings = { enabled = true, categories = { ... } }</code></li>
+    <li>New remote: <code>NotificationEvent</code> — actions: trigger / dismiss / settingsUpdate</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Firebase events</h2>
+  <ul>
+    <li><code>notification_shown {category, event, runtimeMinutes}</code></li>
+    <li><code>notification_clicked {category, event, action}</code> — measure conversion per type</li>
+    <li><code>notification_dismissed {category, event}</code></li>
+    <li><code>notification_disabled {category}</code> — track which categories players turn off</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px">Use the click-rate-per-category data to retire low-performing notification types. If "LB position lost" gets 2% clicks, kill it.</p>
+</div>

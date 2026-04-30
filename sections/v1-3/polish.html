@@ -1,0 +1,111 @@
+<div class="card">
+  <h2>Tier-Breakthrough Cinematic</h2>
+  <p>Fires the first time a player damages a new-tier object enough to shed its first piece in a run. On chew-duration consumptions (T6+), the cinematic <b>is</b> the chew — not a separate flash.</p>
+
+  <h3>Triggers</h3>
+  <ul>
+    <li>First threshold-shed event on an object of a new tier in any given run</li>
+    <li>First-ever lifetime threshold-shed of a tier — extra-grand cinematic, fires once per account, also fires GlobalTicker (uses v1.2 infrastructure)</li>
+    <li>Scale-tier 6+ consumptions — full cinematic plays out across the chew duration, with each subsequent threshold (75% / 50% / 25% / 0%) acting as a beat</li>
+  </ul>
+
+  <h3>Numbers</h3>
+  <table>
+    <tbody>
+      <tr><td>First-of-run cinematic</td><td class="num">2.5s</td></tr>
+      <tr><td>First-ever lifetime tier crossing</td><td class="num">4s + global ticker</td></tr>
+      <tr><td>Per-run cooldown</td><td>once per tier (no double-firing if you bounce)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Visuals</h3>
+  <ul>
+    <li>Camera pull-back</li>
+    <li>FOV 85 → 105</li>
+    <li>Slow-mo via FeelBus</li>
+    <li>100 gold particles</li>
+    <li>Tier banner ("CITY TIER" / "PLANETARY TIER") slides across screen</li>
+  </ul>
+
+  <h3>Files</h3>
+  <ul>
+    <li>New: <code>ReplicatedStorage/Assets/CharacterModules/TierBreakthrough.luau</code></li>
+    <li>Modify: <code>CoreGameplay.luau</code> <code>consumeObject()</code> — emit <code>Request "TierBreakthrough"</code></li>
+  </ul>
+
+  <h3>Tracking</h3>
+  <ul>
+    <li><code>tier_breakthrough_run {tier, runtimeSec}</code></li>
+    <li><code>tier_breakthrough_lifetime {tier, lifetimeMinutes, accountAgeDays}</code></li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Mythic Drop Cinematic — full-screen reveal</h2>
+  <p>v1.0 ships a basic 4-second Mythic reveal (screen darken + viewport orbit + pet model spin). v1.3 polishes:</p>
+  <ul>
+    <li>Background backdrop swaps to space scene with parallax stars</li>
+    <li>Pet model gets cinematic lighting + ambient particle field</li>
+    <li>Music stinger plays (matches the music-stingers-per-rarity item below)</li>
+    <li>Rarity-flash hue: gold for Legendary, rainbow for Mythic, etc.</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px">Reuses v1.2 GlobalTicker for cross-server broadcast.</p>
+</div>
+
+<div class="card">
+  <h2>Music stingers per pet rarity</h2>
+  <p>Short audio sting plays on hatch, scaled to rarity:</p>
+  <ul>
+    <li>Common: brief chime</li>
+    <li>Uncommon: double chime + low fade</li>
+    <li>Rare: musical phrase, ~1.5s</li>
+    <li>Epic: orchestral hit, ~2s</li>
+    <li>Legendary: full musical motif, ~3s, swells under reveal</li>
+    <li>Mythic: dedicated cue, ~4s, plays under cross-server cinematic</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px"><b>Pass the kid-test:</b> a kid hears the Mythic sting and immediately knows something special happened. No menu, no setting, no learning.</p>
+</div>
+
+<div class="card">
+  <h2>Streak audio escalation</h2>
+  <p>As the player's daily streak grows, the streak-claim audio escalates:</p>
+  <ul>
+    <li>Day 1: simple ding</li>
+    <li>Day 7 (= D7 milestone): orchestral hit + voiceover "Seven-day streak!"</li>
+    <li>Day 14+: ambient layer + bass hit</li>
+    <li>Day 30 (handled in v2.0): full fanfare</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Lobby skin podium + pet podium showcase</h2>
+  <p>Two podiums in lobby, near Play CTA, that rotate showcase models:</p>
+  <ul>
+    <li><b>Skin podium:</b> rotates featured/limited skin (uses v1.2 Limited Skin Drop)</li>
+    <li><b>Pet podium:</b> rotates featured pet of the week (uses v1.2 Featured Egg)</li>
+    <li>Both spin slowly. Lighting + particle accent matches pet/skin tier.</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px">Pure visual flex — no buttons, no menus. Kid sees rotating shiny thing, kid knows that thing is the new shiny thing. Passes the kid-test.</p>
+</div>
+
+<div class="card">
+  <h2>Cosmetic auras tied to rebirth tiers</h2>
+  <p>Each rebirth (R1–R15+) grants a unique aura color/pattern. Visible to other players in lobby + arena. Already wired in v1.0 (<code>RebirthAuraColor</code> ProfileTemplate field) — v1.3 ships the actual aura visuals.</p>
+  <ul>
+    <li>R1: subtle white shimmer</li>
+    <li>R3: faint blue mist</li>
+    <li>R5: visible orbit ring (already mentioned in rebirth ladder)</li>
+    <li>R8: dual orbit + pulsing glow</li>
+    <li>R10: galactic-themed full aura</li>
+    <li>R15+: prestige title floating above player</li>
+  </ul>
+</div>
+
+<div class="card warn">
+  <h2>Cut from this version</h2>
+  <ul>
+    <li><b>Cinematic system with FPS-tier rules + 12s-min-gap guards</b> — overkill. Each cinematic gates itself based on FeelBus, no shared system needed yet.</li>
+    <li><b>Per-cinematic settings menu</b> — no kid wants to configure cinematics. They just want them to feel good.</li>
+    <li><b>Aura customization (player picks color)</b> — adds a menu. Auras stay tied to rebirth tier so they're a flex, not a choice.</li>
+  </ul>
+</div>

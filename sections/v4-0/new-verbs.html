@@ -1,0 +1,97 @@
+<div class="card warn">
+  <h2>This is a sketch, not a spec</h2>
+  <p>v4.0+ details are deliberately thin. <b>Don't design v4 until v3 ships and validates.</b> Verb design is the hardest part of game dev — ideas that look great on paper fall flat in playtest. These are placeholders to think against, nothing more.</p>
+</div>
+
+<div class="card">
+  <h2>Verb candidate — Time Manipulation</h2>
+  <p><b>Pitch:</b> player gains a "time pulse" ability. Tap to slow time in a 50-stud radius for 3 seconds. Objects move at 30% speed, projectiles freeze.</p>
+  <h3>Why it could work</h3>
+  <ul>
+    <li>Pairs naturally with the cosmic theme (black holes warp spacetime)</li>
+    <li>Adds a defensive layer — dodge boss attacks by slowing the projectile</li>
+    <li>Adds a strategic layer — line up multiple objects, time-slow, eat all of them in one chew</li>
+  </ul>
+  <h3>Why it could fail</h3>
+  <ul>
+    <li>Slow-time is a button kids have to learn — risk of "what does this do?" friction</li>
+    <li>Performance on mobile — slowing 50+ animated objects could tank FPS</li>
+    <li>If pet abilities already include slow-time-like effects (e.g. Slow Field), the verb feels redundant</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px"><b>Decision:</b> prototype, playtest, decide.</p>
+</div>
+
+<div class="card">
+  <h2>Verb candidate — Gravity-Well Placement</h2>
+  <p><b>Pitch:</b> player can drop a placeable attractor on the ground. Pulls all eligible objects within 100 studs toward it for 10 seconds. 60s cooldown.</p>
+  <h3>Why it could work</h3>
+  <ul>
+    <li>Highly thematic — black holes ARE gravity wells</li>
+    <li>Strategic depth — where you place the well matters (boss arena vs. dense object cluster vs. retreat path)</li>
+    <li>Compounds with existing pulse pull (well attracts objects → player inhales them)</li>
+  </ul>
+  <h3>Why it could fail</h3>
+  <ul>
+    <li>Placement UI is a kid-test failure risk (drag-drop on mobile is hard)</li>
+    <li>If the well does the work, the player just stands and watches — risk of "kill the verb" passivity</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px"><b>Decision:</b> prototype, playtest, decide.</p>
+</div>
+
+<div class="card">
+  <h2>Verb candidate — Cosmic Phenomena</h2>
+  <p><b>Pitch:</b> not a player ability — environmental events. Map periodically triggers map-wide events:</p>
+  <ul>
+    <li><b>Solar flare</b> (every 3 min) — damage zone sweeps across map for 10s, players must evade</li>
+    <li><b>Wormhole</b> (random spawn, lasts 30s) — teleport between map regions instantly</li>
+    <li><b>Nebula cloud</b> (semi-permanent) — slow movement inside, heal score over time</li>
+  </ul>
+  <h3>Why it could work</h3>
+  <ul>
+    <li>Environmental verbs don't require button presses — works on mobile without UI overhead</li>
+    <li>Adds variety to repeat play — every run has different events</li>
+    <li>Pairs with bosses (e.g. boss buffs during solar flare)</li>
+  </ul>
+  <h3>Why it could fail</h3>
+  <ul>
+    <li>Environmental ≠ player verb. The "verb" rule is about giving the PLAYER something new to do, not the map.</li>
+    <li>Risk of feeling like flavor, not gameplay</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>The "Great Bang Bang" — endgame map</h2>
+  <p>Payoff of v3.0's universe-secret arc. The final map. Verb deliberately undefined.</p>
+  <p>Ideas in the air:</p>
+  <ul>
+    <li><b>Multi-universe consumption</b> — play through several "echoes" of past universes, each with a slightly different ruleset</li>
+    <li><b>Reality-rewrite</b> — player ends each run by choosing which laws of physics to keep for next run</li>
+    <li><b>Singularity convergence</b> — multiple players on a single server collaborate to consume a final entity</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px;margin-top:8px">All speculative. Decide when v3.0 telemetry tells us what kind of player we have at this point in the game.</p>
+</div>
+
+<div class="card">
+  <h2>Reuses existing systems</h2>
+  <p>What v4.0+ does NOT add:</p>
+  <ul>
+    <li>No new boss framework — extend <code>BossManager.luau</code></li>
+    <li>No new material system — extend <code>MaterialsData.luau</code></li>
+    <li>No new tier ladder — Tier 10 is already the cap, work within it</li>
+    <li>No new pet system — pets in v4 maps just have new ability flavors, not a new architecture</li>
+    <li>No new monetization — Season Pass, OfferSlot, Auto-Hatch all reused</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Discipline:</b> the verb is the only new thing. Adding new sub-systems is what bloats games into unmaintainability.</p>
+</div>
+
+<div class="card">
+  <h2>Process</h2>
+  <ol>
+    <li>Pick a verb candidate</li>
+    <li>Prototype in 1 week — minimum playable form, ugly art, no UI polish</li>
+    <li>Playtest with 3+ kids in the target audience</li>
+    <li>If "wait what" reaction in &lt; 30 seconds → green-light. If not → drop the verb, try another.</li>
+    <li>Only after green-light: design the map around the verb</li>
+  </ol>
+  <p style="color:var(--ink-mute);font-size:12.5px"><b>Hard rule:</b> never build a map first then bolt a verb on. The verb shapes the map. Reverse order = wasted geometry work.</p>
+</div>

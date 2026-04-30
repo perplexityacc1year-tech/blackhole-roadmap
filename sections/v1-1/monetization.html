@@ -1,0 +1,95 @@
+<div class="card">
+  <h2>Auto-Hatch gamepass · 99 R$</h2>
+  <p>When toggled, automatically purchases &amp; opens the player's selected egg every <b>2 seconds</b> while standing on the egg pad. Stops if PetCoins run out. <b>Highest-ARPU mechanic in the genre — must ship in v1.0 even though spec lives here.</b></p>
+  <ul>
+    <li>ProfileTemplate flag: <code>AutoHatchOwned = false</code></li>
+    <li>Toggle UI: lobby HUD button when standing on egg pad</li>
+    <li>Server-authoritative: server holds the loop, client only sends opt-in/opt-out</li>
+    <li>Stops gracefully on logout, on PetCoin = 0, on storage cap reached</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Season Pass · 50-tier ladder</h2>
+  <table>
+    <tbody>
+      <tr><td>Pass cost</td><td class="num">499 R$</td></tr>
+      <tr><td>Catch-up cost</td><td class="num">299 R$</td></tr>
+      <tr><td>Tiers</td><td class="num">50</td></tr>
+      <tr><td>XP sources</td><td>arena score + pet hatches + rebirth + quest claims + boss kills</td></tr>
+    </tbody>
+  </table>
+  <p>Tier rewards interleave free + paid track. Free track always has something — paid track has the high-value cosmetics + exclusive pet variants.</p>
+  <p style="color:var(--ink-mute);font-size:12.5px">Files: <code>Windows.SeasonPass</code> + <code>SeasonPassUI.client.luau</code> · ProfileTemplate fields already wired in v1.0.</p>
+</div>
+
+<div class="card">
+  <h2>Starter Pack · 249 R$ · time-limited</h2>
+  <ul>
+    <li>1 guaranteed Rare pet (no RNG)</li>
+    <li>200 PetCoins</li>
+    <li>24h X2 multiplier</li>
+    <li>1 Legendary skin (cosmetic)</li>
+  </ul>
+  <p>Triggers within first 30 minutes of new account. Visible countdown. One-time purchase per account.</p>
+  <p style="color:var(--ink-mute);font-size:12.5px">UI: <code>StarterGui.StarterPackPromo</code> — Countdown, BuyButton, RewardPreview.</p>
+</div>
+
+<div class="card">
+  <h2>Weekend +50% PetCoins</h2>
+  <p>Friday 18:00 UTC → Sunday 23:59 UTC. Multiplier applies to all PetCoin earn (arena, kills, devours, pulses). Server-clamped — combined ceiling skin × pet × rebirth × weekend × any other ≤ 200×.</p>
+</div>
+
+<div class="card">
+  <h2>Roblox Plus upsell</h2>
+  <p>When player attempts to purchase any 199 R$+ SKU, fire one-time upsell prompt: "Roblox Premium gives you 750 R$/month and 10% bonus Robux on every purchase. Subscribe now?"</p>
+  <p style="color:var(--ink-dim);font-size:12.5px">Free 750 R$/sub from Roblox's affiliate program. Fires once per account. Don't spam.</p>
+</div>
+
+<div class="card">
+  <h2>OfferSlot rotation in lobby</h2>
+  <p>Single highly-visible offer slot in the lobby HUD. Rotates by priority:</p>
+  <ol>
+    <li>Roblox Plus upsell (if not yet shown)</li>
+    <li>Season Pass (if not owned)</li>
+    <li>Starter Pack (if within 30-min window)</li>
+    <li>Weekend +50% (if active)</li>
+    <li>Auto-Hatch gamepass (if not owned)</li>
+    <li>Nuke / X2Size impulse SKUs (fallback)</li>
+  </ol>
+  <p style="color:var(--ink-mute);font-size:12.5px">UI: <code>StarterGui.OfferSlot</code> — OfferImage, OfferText, BuyButton, Dismiss.</p>
+</div>
+
+<div class="card">
+  <h2>Rewarded Video Daily Spin</h2>
+  <p>Once per 24h, player can watch a rewarded video for a free spin on the lobby wheel. Wheel rewards: PetCoins, Diamonds, free Starter Egg, Premium Egg (rare), 1h X2 multiplier (rare).</p>
+  <p style="color:var(--ink-dim);font-size:12.5px">Re-engagement mechanic — free Robux value for the player, ad revenue for us. No paid alternative.</p>
+</div>
+
+<div class="card">
+  <h2>Pet/skin dupe converter</h2>
+  <p>Convert duplicate pets and skins into PetCoins / Diamonds. Floor pricing — duplicates of low-tier pets give marginal coin; Mythic dupes pay out big.</p>
+  <p style="color:var(--ink-mute);font-size:12.5px">Solves "my inventory is full of garbage Commons" without breaking the egg purchase funnel — converted PetCoins still buy more eggs.</p>
+</div>
+
+<div class="card">
+  <h2>Hard rules</h2>
+  <ul>
+    <li><b>Combined multiplier ceiling</b>: skin × pet × rebirth × weekend × any other ≤ <b>200×</b>. Server-clamp in <code>DiamondManager</code>.</li>
+    <li><b>Server-authoritative everything</b>. Validate all client input. <code>pcall</code> every Roblox API call.</li>
+    <li><b>RobuxSpent</b> tracked in ProfileTemplate. Fire Firebase log on every purchase.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li><code>RewardedVideoManager</code></li>
+    <li><code>RobloxPlusUpsell</code></li>
+    <li><code>SeasonPassManager.server.luau</code></li>
+    <li><code>StarterPackManager.server.luau</code></li>
+    <li><code>OfferSlotController.client.luau</code></li>
+    <li><code>DupeConverter.luau</code></li>
+    <li>UIs: SeasonPass · StarterPackPromo · OfferSlot · DupeConverter window</li>
+  </ul>
+</div>

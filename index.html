@@ -22,31 +22,21 @@
   </div>
 
   <div class="nav-group">Plan</div>
-  <a class="nav-link active" data-s="overview">Overview</a>
-  <a class="nav-link" data-s="launch">Launch Plan</a>
-  <a class="nav-link" data-s="updates">Future Updates</a>
-  <a class="nav-link" data-s="timeline">Timeline</a>
-  <a class="nav-link" data-s="deps">Dependencies</a>
+  <a class="nav-link active" data-v="overview">Overview</a>
 
-  <div class="nav-group">Worlds</div>
-  <a class="nav-link" data-s="maps">Maps</a>
-  <a class="nav-link" data-s="bosses">Bosses</a>
-  <a class="nav-link" data-s="materials">Materials</a>
-
-  <div class="nav-group">Systems</div>
-  <a class="nav-link" data-s="pets">Pets</a>
-  <a class="nav-link" data-s="rebirth">Rebirth</a>
-  <a class="nav-link" data-s="quests">Quests</a>
-  <a class="nav-link" data-s="pulses">Pulses</a>
-  <a class="nav-link" data-s="vfx">VFX / Tornado</a>
-
-  <div class="nav-group">Spec</div>
-  <a class="nav-link" data-s="ui">UI Contract</a>
-  <a class="nav-link" data-s="data">Data &amp; Remotes</a>
+  <div class="nav-group">Versions</div>
+  <a class="nav-link" data-v="v1-0">v1.0 — Ads-Ready</a>
+  <a class="nav-link" data-v="v1-1">v1.1 — Monetization</a>
+  <a class="nav-link" data-v="v1-2">v1.2 — Live Ops</a>
+  <a class="nav-link" data-v="v1-3">v1.3 — Polish</a>
+  <a class="nav-link" data-v="v2-0">v2.0 — D30 + Trading</a>
+  <a class="nav-link" data-v="v3-0">v3.0 — Map 3</a>
+  <a class="nav-link" data-v="v3-1">v3.1 — Notifications</a>
+  <a class="nav-link" data-v="v4-0">v4.0+ — New Verbs</a>
 
   <div class="footer">
     PvE journey across the universe.<br>
-    No PvP · Map 3 deferred.
+    Patches, not sprints.
   </div>
 </aside>
 
@@ -57,35 +47,160 @@
 </div>
 
 <script>
-  const links = document.querySelectorAll('.nav-link');
-  const content = document.getElementById('content');
+  // Sub-tab structure per version. Each entry: [slug, label].
+  // First sub-tab is the version's overview/ship-list.
+  const SUBTABS = {
+    'v1-0': [
+      ['overview', 'Overview'],
+      ['pets',     'Pets'],
+      ['map-boss', 'Map 2 + Mini-Boss'],
+      ['pulses-vfx','Pulses + VFX'],
+      ['quests',   'Quests + D7'],
+      ['rebirth',  'Rebirth'],
+      ['ui',       'UI Revamp'],
+      ['plumbing', 'Plumbing'],
+    ],
+    'v1-1': [
+      ['overview',     'Overview'],
+      ['monetization', 'Monetization'],
+    ],
+    'v1-2': [
+      ['overview',     'Overview'],
+      ['cadence',      'Content Cadence'],
+      ['cross-server', 'Cross-Server'],
+    ],
+    'v1-3': [
+      ['overview', 'Overview'],
+      ['polish',   'Polish Items'],
+    ],
+    'v2-0': [
+      ['overview', 'Overview'],
+      ['d30',      'D30 + Streaks'],
+      ['trading',  'Trading'],
+    ],
+    'v3-0': [
+      ['overview',        'Overview'],
+      ['map3',            'Map 3'],
+      ['galactic-whale',  'Galactic Whale'],
+      ['arc',             'Universe-Secret Arc'],
+    ],
+    'v3-1': [
+      ['overview',      'Overview'],
+      ['notifications', 'In-Game Notifications'],
+    ],
+    'v4-0': [
+      ['overview',   'Overview'],
+      ['new-verbs',  'New Verbs'],
+    ],
+  };
 
-  async function load(name){
-    links.forEach(l => l.classList.toggle('active', l.dataset.s === name));
+  const VERSION_LABELS = {
+    'v1-0': 'v1.0 — Ads-Ready Release',
+    'v1-1': 'v1.1 — Monetization Skeleton',
+    'v1-2': 'v1.2 — Live Ops Boot',
+    'v1-3': 'v1.3 — Polish Pass',
+    'v2-0': 'v2.0 — D30 Streaks + Trading',
+    'v3-0': 'v3.0 — Map 3 + Galactic Whale',
+    'v3-1': 'v3.1 — In-Game Notifications',
+    'v4-0': 'v4.0+ — New Verbs',
+  };
+
+  const navLinks = document.querySelectorAll('.nav-link');
+  const content  = document.getElementById('content');
+
+  function setActiveNav(version) {
+    navLinks.forEach(l => l.classList.toggle('active', l.dataset.v === version));
+  }
+
+  async function loadStandalone(slug) {
     content.innerHTML = '<div class="loading">Loading</div>';
     try {
-      const res = await fetch('sections/' + name + '.html', {cache: 'no-store'});
+      const res = await fetch('sections/' + slug + '.html', { cache: 'no-store' });
       if (!res.ok) throw new Error('not found');
       content.innerHTML = await res.text();
-      window.scrollTo({top: 0, behavior: 'instant'});
-      try { history.replaceState(null, '', '#' + name); } catch(e){}
-    } catch(err) {
-      content.innerHTML = '<div class="card"><h2>Section not found</h2><p>Could not load <code>sections/' + name + '.html</code>.</p><p style="color:var(--ink-mute);font-size:12px">Note: most browsers block <code>fetch()</code> on local files. Serve this folder over HTTP — run <code>python -m http.server</code> in this directory.</p></div>';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch (err) {
+      content.innerHTML = '<div class="card"><h2>Section not found</h2><p>Could not load <code>sections/' + slug + '.html</code>.</p></div>';
     }
   }
 
-  links.forEach(l => l.addEventListener('click', e => {
-    e.preventDefault();
-    load(l.dataset.s);
-  }));
+  async function loadVersion(version, sub) {
+    const tabs = SUBTABS[version];
+    if (!tabs) {
+      content.innerHTML = '<div class="card"><h2>Unknown version</h2></div>';
+      return;
+    }
+    const subSlug = sub && tabs.some(t => t[0] === sub) ? sub : tabs[0][0];
 
-  window.addEventListener('hashchange', () => {
-    const n = (location.hash || '#overview').replace('#','');
-    load(n);
+    // Build sub-tab strip + body container
+    const tabStrip = tabs.map(([slug, label]) => {
+      const cls = slug === subSlug ? 'subtab active' : 'subtab';
+      return `<a class="${cls}" data-sub="${slug}">${label}</a>`;
+    }).join('');
+
+    content.innerHTML = `
+      <div class="version-header">
+        <div class="version-eyebrow">Version</div>
+        <h1>${VERSION_LABELS[version]}</h1>
+      </div>
+      <nav class="subtabs">${tabStrip}</nav>
+      <div id="subcontent"><div class="loading">Loading</div></div>
+    `;
+
+    // Wire sub-tab clicks
+    content.querySelectorAll('.subtab').forEach(t => {
+      t.addEventListener('click', e => {
+        e.preventDefault();
+        const next = t.dataset.sub;
+        try { history.replaceState(null, '', '#' + version + '/' + next); } catch (e) {}
+        loadVersion(version, next);
+      });
+    });
+
+    // Load the sub-tab body
+    const sub_el = document.getElementById('subcontent');
+    try {
+      const res = await fetch('sections/' + version + '/' + subSlug + '.html', { cache: 'no-store' });
+      if (!res.ok) throw new Error('not found');
+      sub_el.innerHTML = await res.text();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch (err) {
+      sub_el.innerHTML = '<div class="card"><h2>Section not found</h2><p>Could not load <code>sections/' + version + '/' + subSlug + '.html</code>.</p></div>';
+    }
+  }
+
+  function loadRoute(hash) {
+    const raw = (hash || '#overview').replace(/^#/, '');
+    const [primary, sub] = raw.split('/');
+
+    if (primary === 'overview' || !primary) {
+      setActiveNav('overview');
+      loadStandalone('overview');
+      return;
+    }
+
+    if (SUBTABS[primary]) {
+      setActiveNav(primary);
+      loadVersion(primary, sub);
+      return;
+    }
+
+    // Fallback: try standalone (lets us still link old slugs if needed)
+    setActiveNav(primary);
+    loadStandalone(primary);
+  }
+
+  navLinks.forEach(l => {
+    l.addEventListener('click', e => {
+      e.preventDefault();
+      const v = l.dataset.v;
+      try { history.replaceState(null, '', '#' + v); } catch (e) {}
+      loadRoute('#' + v);
+    });
   });
 
-  const initial = (location.hash || '#overview').replace('#','');
-  load(initial);
+  window.addEventListener('hashchange', () => loadRoute(location.hash));
+  loadRoute(location.hash);
 </script>
 </body>
 </html>

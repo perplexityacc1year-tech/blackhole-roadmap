@@ -1,0 +1,76 @@
+<div class="card note">
+  <h2>Flex / social layers</h2>
+  <p>Cross-server visibility is what turns a game into a community. But these layers are wasted if the game is empty — that's why they ship at v1.2, not v1.0.</p>
+</div>
+
+<div class="card">
+  <h2>GlobalTicker — cross-server broadcast</h2>
+  <p>Top-of-screen marquee that streams events from all servers via <code>MessagingService</code>.</p>
+  <h3>Triggers</h3>
+  <ul>
+    <li>Mythic pet hatch — "[Player] just hatched [PetName]!"</li>
+    <li>First-ever boss kill — "[Player] became the first to defeat [Boss]!"</li>
+    <li>New server speedrun record — "[Player] set a new boss speedrun record: [time]s"</li>
+    <li>Top-10 leaderboard reshuffle — quiet notification only to relevant players</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px">UI: <code>StarterGui.GlobalTicker</code> · Marquee + Message · controller <code>GlobalTicker.client.luau</code>.</p>
+</div>
+
+<div class="card">
+  <h2>Mythic hatch — cross-server cinematic</h2>
+  <p>v1.0 ships local-only Mythic cinematic. v1.2 adds the cross-server broadcast: every server fires a brief cinematic flash on the GlobalTicker when ANY server's player hatches a Mythic.</p>
+  <ul>
+    <li>4-second screen darken on the hatcher's local cinematic (existing v1.0 behavior)</li>
+    <li>NEW: ticker pulse + brief sparkle on all other servers</li>
+    <li>NEW: 24h leaderboard of recent Mythic hatchers viewable in lobby</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Global Leaderboard — MemoryStore-backed</h2>
+  <ul>
+    <li>Single global LB at v1.2 (per-boss LBs cut — <a href="#overview">see cut list</a>)</li>
+    <li>Tracked metric: highest BestSize per player</li>
+    <li>Weekly reset Mon 00:00 UTC</li>
+    <li>Top 10 weekly = cosmetic crown / aura badge — visible flex in lobby + arena</li>
+    <li>Cut over from existing polling-based LB</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px">File: MemoryStore-backed <code>LeaderboardManager</code>. UI: existing PB Chase Bar gets extended to show next-rank delta.</p>
+</div>
+
+<div class="card warn">
+  <h2>Per-boss LBs — cut</h2>
+  <p>Original plan had per-boss leaderboards with weekly resets and per-boss cosmetic crowns. <b>Cut.</b> At v1.2 we have 1 mini-boss; that's one LB. Multiple LBs is infra cost for low payoff. Reconsider when 4+ bosses are live (post-v3.0).</p>
+</div>
+
+<div class="card">
+  <h2>UI</h2>
+  <table>
+    <thead><tr><th>UI</th><th>Studio path</th><th>Required children</th></tr></thead>
+    <tbody>
+      <tr><td>Global Ticker</td><td><code>StarterGui.GlobalTicker</code></td><td>Marquee, Message</td></tr>
+      <tr><td>Mythic Reveal (cross-server pulse)</td><td><code>StarterGui.MythicReveal</code></td><td>Backdrop, SkinViewport, SkinName, Glow, RemoteHatcherLabel</td></tr>
+      <tr><td>PB Chase Bar (extended)</td><td><code>StarterGui.PBChaseBar</code></td><td>Bar, PBLabel, NextRankLabel, CrownIcon (top-10)</td></tr>
+      <tr><td>Cosmetic Crown / Aura</td><td><code>Workspace.Player.HumanoidRootPart</code></td><td>Particle attachment, mesh halo</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li><code>MessagingServiceBridge.server.luau</code> — fan-out, rate limiting</li>
+    <li><code>GlobalTickerManager.server.luau</code> — event filter + dispatch</li>
+    <li>MemoryStore-backed <code>LeaderboardManager</code> (replaces polling version)</li>
+    <li><code>CosmeticCrownManager.luau</code> — grants/revokes on weekly reset</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Firebase events</h2>
+  <ul>
+    <li><code>boss_killed_lifetime_first {bossId, lifetimeMinutes}</code> — fires GlobalTicker</li>
+    <li><code>boss_speedrun_record {bossId, newRecordSec, previousRecordSec}</code> — fires GlobalTicker for new server records</li>
+    <li><code>mythic_broadcast {hatcherUserId, petId, totalServers}</code></li>
+  </ul>
+</div>

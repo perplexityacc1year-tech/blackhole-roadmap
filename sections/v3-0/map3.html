@@ -1,0 +1,79 @@
+<div class="card note">
+  <h2>Galactic-scale playground</h2>
+  <p>Map 3 takes the player from "city-tier" Map 2 into actual cosmic space. Tiers 6–10 — skyscrapers, then continents, then planets, then stars. Your black hole stops being something <i>on</i> a planet and becomes something that <i>swallows</i> them.</p>
+</div>
+
+<div class="card">
+  <h2>Map 3 — design parameters</h2>
+  <table>
+    <tbody>
+      <tr><td>Intended size</td><td class="num">T6 – T10 (~50M to ~1T+)</td></tr>
+      <tr><td>Verb</td><td>Consume + combat (multiple bosses)</td></tr>
+      <tr><td>Bosses</td><td>2–3, including the Galactic Whale</td></tr>
+      <tr><td>Material drop</td><td>Multiple new material types — see Material expansion below</td></tr>
+      <tr><td>Style</td><td>Cosmic-scale, still cartoony — Lego planets, stylized stars, no realism</td></tr>
+      <tr><td>Access gate</td><td>R4 rebirth (Galactic Map unlock) + Tier-3 Material from Map 2 boss</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Tier 6–10 content</h2>
+  <table>
+    <thead><tr><th>Tier</th><th>Name</th><th>New objects in Map 3</th><th>Score threshold</th></tr></thead>
+    <tbody>
+      <tr><td class="num">6</td><td>City</td><td>Cosmic skyscrapers, space stations, orbital rings</td><td class="num">~50M</td></tr>
+      <tr><td class="num">7</td><td>Landmark</td><td>Cosmic monuments, Dyson sphere fragments, mega-structures</td><td class="num">~500M</td></tr>
+      <tr><td class="num">8</td><td>Continent</td><td>Asteroids, comets, planetary chunks</td><td class="num">~10B</td></tr>
+      <tr><td class="num">9</td><td>Planet</td><td>Moons, dwarf planets, full planets</td><td class="num">~100B</td></tr>
+      <tr><td class="num">10</td><td>Galactic</td><td>Stars, nebulae, galactic-scale objects (incl. Galactic Whale)</td><td class="num">~1T+</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Animated unique objects</h2>
+  <p>Map 3 is the first map where world objects <b>animate</b> independently of consumption:</p>
+  <ul>
+    <li>Planets rotate slowly on axis</li>
+    <li>Stars pulse with light</li>
+    <li>Asteroid belts drift in formation</li>
+    <li>Nebulae have ambient particle drift</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px"><b>Performance note:</b> animation runs only when in player view distance. Pause when occluded. Test on quality tier 3 mobile before committing to scope.</p>
+</div>
+
+<div class="card">
+  <h2>Material economy expansion</h2>
+  <p>v1.0 ships one material (Tier-3, the Map 2 boss key). v3.0 adds:</p>
+  <table>
+    <thead><tr><th>Material</th><th>Source</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Tier-7 Material (Cosmic Fragment)</td><td>Map 3 mid-boss kill</td><td>Unlocks Galactic Whale arena</td></tr>
+      <tr><td>Tier-10 Material (Singularity Shard)</td><td>Galactic Whale kill</td><td>Universe-secret arc + future Map 4 gate</td></tr>
+      <tr><td>Tier-3 Material (existing)</td><td>Map 2 mini-boss</td><td>Now also: Cosmic Hatchling Egg purchase (rebirth-tier feature already wired in)</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Still no crafting tree.</b> Materials remain keys, not an economy. Each material has 1–2 specific uses. Don't expand into crafting unless v3.0 telemetry shows players hoarding materials with nothing to do with them.</p>
+</div>
+
+<div class="card">
+  <h2>Map 3 portal</h2>
+  <ul>
+    <li>Lobby gets a third map portal next to Map 1 and Map 2</li>
+    <li>Locked icon visible until R4 rebirth + Tier-3 Material owned</li>
+    <li>Required-materials label on portal lists current gate state</li>
+    <li>Walking through portal teleports to Map 3 spawn (separate place file or single-place with map switching — TBD per perf data)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li>Map 3 place file or map-switching infrastructure (decision deferred to design phase)</li>
+    <li>Modify: <code>MaterialsData.luau</code> — add Tier-7 + Tier-10 materials</li>
+    <li>Modify: <code>BossData.luau</code> — add 2–3 new bosses (see Galactic Whale tab)</li>
+    <li>Modify: <code>MapPortal.client.luau</code> — handle 3 portals + gate logic</li>
+    <li>New: <code>AnimatedObjectController.luau</code> — view-distance-gated animation</li>
+  </ul>
+</div>

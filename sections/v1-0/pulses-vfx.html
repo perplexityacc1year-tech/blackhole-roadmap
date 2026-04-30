@@ -1,0 +1,143 @@
+<div class="card note">
+  <h2>This is the 10-min drop-off fix</h2>
+  <p><b>Pulses</b> give the eating <i>texture</i> — short in-arena objectives so a session has rhythm. <b>Pull/tornado VFX revamp</b> makes the inhale feel viscerally good. Together: same loop, way more reasons to keep clicking.</p>
+</div>
+
+<!-- ========== PULSES ========== -->
+<div class="card">
+  <h2>Pulses — in-arena micro-objectives</h2>
+  <p>Three pulse cards visible at once during a run. Cards rotate as completed or expired. UI: <code>StarterGui.PulseHUD</code> with <code>Card1 / Card2 / Card3</code>.</p>
+  <div class="grid two">
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Inhale 30 Pebble-tier (T1) objects</span><span class="win">60s</span></div>
+      <div class="reward">50 Diamonds + 50 SXP + 5 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Reach Vehicle tier (T3)</span><span class="win">90s</span></div>
+      <div class="reward">100 Diamonds + 100 SXP + 10 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Reach Building tier (T4)</span><span class="win">120s</span></div>
+      <div class="reward">200 Diamonds + 150 SXP + 15 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Reach City tier (T6)</span><span class="win">180s</span></div>
+      <div class="reward">1 Spin + 250 SXP + 30 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Devour first Skyscraper (T6) this run</span><span class="win">90s</span></div>
+      <div class="reward">250 Diamonds + 200 SXP + 20 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Damage the Map 2 boss for 100K HP</span><span class="win">120s</span></div>
+      <div class="reward">250 Diamonds + 150 SXP + 15 PC + 1 streak</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Survive 90s at City+ tier</span><span class="win">90s</span></div>
+      <div class="reward">250 Diamonds + 100 SXP + 10 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Sprint-inhale 8 Vehicle-tier objects</span><span class="win">90s</span></div>
+      <div class="reward">+50% diamonds 60s + 75 SXP + 10 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Use 3 pet abilities in one run</span><span class="win">120s</span></div>
+      <div class="reward">Common crate + 150 SXP + 15 PC</div>
+    </div>
+    <div class="pulse-card" style="border-left-color:var(--gold)">
+      <div class="head"><span class="obj">Reach Planet tier (T9) — rare lategame</span><span class="win">240s</span></div>
+      <div class="reward">Premium Egg + 500 SXP + 75 PC</div>
+    </div>
+    <div class="pulse-card">
+      <div class="head"><span class="obj">Hatch egg in lobby this session</span><span class="win">one-shot/session</span></div>
+      <div class="reward">100 SXP + 1 free Starter Egg</div>
+    </div>
+  </div>
+  <p style="color:var(--ink-mute);font-size:12.5px;margin-top:8px"><b>Files:</b> <code>PulseManager</code> server-authoritative (picks 3 weighted pulses on run-start) · <code>StarterGui.PulseHUD</code> · new remote <code>PulseEvent</code>.</p>
+</div>
+
+<!-- ========== TORNADO / INHALE ========== -->
+<div class="card note">
+  <h2>F4 — Tornado "Inhale Feel" rewrite</h2>
+  <p>The headline VFX work. Goal: make the inhale feel viscerally satisfying. Current pull is mathematically correct but emotionally flat.</p>
+
+  <h3>Six layers (FPS-aware via existing 5-tier scaling)</h3>
+  <ol>
+    <li><b>Inhale wind sound</b> — looped, pitch-shifts with player tier. Volume 0.3 baseline → 0.7 when ≥3 objects in pull radius. At T8+, becomes deep cosmic rumble.</li>
+    <li><b>Tier-graduated debris fly-by</b> — T1–2: leaves, pebbles, subtle blur. T6: concrete chunks, broken glass spinning past camera. T9+: asteroid debris, gas plumes streak by.</li>
+    <li><b>Screen-warp on T6+ inhales</b> — radial distortion (heat-haze around a black hole), intensifies with tier-delta. T1 = nothing. T9 vs T1 = strong distortion ring.</li>
+    <li><b>FOV bulge</b> — ±2° lens bulge when active inhale, pulsing with the inhale audio.</li>
+    <li><b>Vignette darkening</b> — 0.0 → 0.35 alpha on edges when at T6+ inhaling.</li>
+    <li><b>Audio occlusion</b> — high-frequency content of nearby sounds filtered when player ≥ T8 (cosmic-tier "underwater near the singularity" feel).</li>
+  </ol>
+
+  <h3>FPS rules</h3>
+  <ul>
+    <li>All 6 layers disabled at FPS-tier ≥ 4 (mobile survival)</li>
+    <li>T8+ effects only fire if player has actually crossed T8 in this run</li>
+  </ul>
+
+  <h3>Files</h3>
+  <ul>
+    <li>Rewrite gameplay-feel half of <code>TornadoEngine.luau</code>. Keep <code>PullHitbox.Touched</code> + queue + FPS-tier scaling untouched.</li>
+    <li>New: <code>ReplicatedStorage/Assets/CharacterModules/TornadoEngine/InhaleLayer.luau</code></li>
+    <li>New SFX: <code>SoundService.TornadoInhale_T1..T10</code> (10 looped wind variants)</li>
+  </ul>
+</div>
+
+<!-- ========== HP CONSUMPTION ========== -->
+<div class="card">
+  <h2>F0 — HP-based consumption (ships with v1.0)</h2>
+  <p>Eating is no longer a boolean check. Every world object has <b>HP</b> (= its <code>maxSize</code>). The player damages it based on size ratio. As HP drops, pieces shed at thresholds. <b>Tiers stay</b> — they still drive sounds, banners, quests, music. HP drives the consumption mechanic itself.</p>
+
+  <h3>How it works</h3>
+  <pre><code>ratio = playerSize / object.maxSize
+
+if ratio &lt; object.minRatio (default 0.10):  damage = 0      -- can't hurt it
+if ratio &gt;= 2.0:                            one-shot          -- instant pull
+otherwise:                                  damage = playerSize × constant
+                                            HP drops at 10 Hz tick</code></pre>
+  <p>Threshold sheds fire at 90% / 75% / 50% / 25% / 0% HP — hide pieces of the object's existing mesh, spawn debris, play tier-appropriate sound.</p>
+
+  <h3>Outcomes by size — skyscraper example (HP = 100,000)</h3>
+  <table>
+    <thead><tr><th>Player size</th><th>Ratio</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td>5,000</td><td>0.05</td><td>No effect — below minRatio</td></tr>
+      <tr><td>20,000</td><td>0.20</td><td>Slow chew, ~6s. Windows + top floors shed.</td></tr>
+      <tr><td>80,000</td><td>0.80</td><td>Solid chew, ~3s. Full threshold sequence.</td></tr>
+      <tr><td>120,000</td><td>1.20</td><td>Fast chew, ~1.5s. Sheds blur together.</td></tr>
+      <tr><td>300,000+</td><td>≥ 3.0</td><td>One-shot, instant pull</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Files affected</h3>
+  <ul>
+    <li>Modify: <code>TornadoEngine.applyEatEffect()</code> — branch on ratio</li>
+    <li>New: <code>ConsumptionState.luau</code> — tracks active chews, HP, threshold crossings per object (~200 LOC)</li>
+    <li>New event: <code>Request "ChewProgress" {objectId, hp, threshold}</code></li>
+    <li>Object data: add <code>MaxSize</code> and <code>MinRatio</code> attributes (default <code>MinRatio = 0.10</code>)</li>
+  </ul>
+</div>
+
+<!-- ========== TIER SFX/VFX ========== -->
+<div class="card">
+  <h2>F3 — Tier-graduated eat SFX &amp; VFX</h2>
+  <p>Sound and particle scale across the 10 tiers, not an arbitrary 5-bin ratio.</p>
+  <table>
+    <thead><tr><th>Tier</th><th>Sound pack</th></tr></thead>
+    <tbody>
+      <tr><td class="num">T1</td><td>wisp</td></tr>
+      <tr><td class="num">T2</td><td>thunk</td></tr>
+      <tr><td class="num">T3</td><td>metal-crunch</td></tr>
+      <tr><td class="num">T4</td><td>wood-snap</td></tr>
+      <tr><td class="num">T5</td><td>glass-shatter + concrete</td></tr>
+      <tr><td class="num">T6</td><td>building-collapse rumble</td></tr>
+      <tr><td class="num">T7</td><td>stone-grind</td></tr>
+      <tr><td class="num">T8</td><td>earth-tear</td></tr>
+      <tr><td class="num">T9</td><td>planetary-thrum</td></tr>
+      <tr><td class="num">T10</td><td>cosmic-roar</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Critical rule:</b> Eating an object 5 tiers below you should look effortless (small puff, no sound). At-tier = the proper "satisfying crunch" with full FX. The tier-delta IS the satisfaction signal.</p>
+</div>

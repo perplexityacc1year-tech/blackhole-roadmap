@@ -1,0 +1,80 @@
+<div class="card note">
+  <h2>The endgame boss</h2>
+  <p>Galactic Whale is the apex content drop of v3.0. The first time players fight an actual cosmic-scale entity — at this point the player IS galactic tier, and the whale is bigger.</p>
+</div>
+
+<div class="card">
+  <h2>Galactic Whale — spec</h2>
+  <table>
+    <tbody>
+      <tr><td>Intended player size</td><td class="num">T9 (Planet) – T10 (Galactic) · ~100B – 1T</td></tr>
+      <tr><td>Boss HP</td><td class="num">50B</td></tr>
+      <tr><td>Realistic kill time (in-range)</td><td class="num">5–8 min</td></tr>
+      <tr><td>Realistic kill time (way over-leveled)</td><td class="num">~1 min</td></tr>
+      <tr><td>Drops</td><td>1× Tier-10 Singularity Shard (universe-secret unlock)</td></tr>
+      <tr><td>Arena</td><td>Open cosmic void — no terrain, full 360° movement</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Phase 1 — Stalking (HP 100% → 60%)</h2>
+  <ul>
+    <li>Whale circles arena slowly, deep-bass ambient hum</li>
+    <li><b>Tail Sweep</b> (close range): 8M score damage, 2s windup with red arc telegraph</li>
+    <li><b>Sonar Pulse</b> (long range): 3M score damage, 360° ring, dodge by being airborne or using Slow Field</li>
+    <li>Player learns the rhythm</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Phase 2 — Hunting (HP 60% → 25%)</h2>
+  <ul>
+    <li>Whale speeds up, ambient hum gets aggressive</li>
+    <li><b>Dive</b>: whale disappears for 3s, then erupts under player (tracked by player position 3s ago — dodgeable with Dash). 15M damage on hit.</li>
+    <li>Sonar Pulse fires every 8s (was 12s in P1)</li>
+    <li>Adds: smaller "calf" enemies appear at HP 50% — ignore them or kill them for tiny score boost</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Phase 3 — Enraged (HP 25% → 0%)</h2>
+  <ul>
+    <li>Whale glows white-hot</li>
+    <li><b>Singularity Roar</b>: full-arena attack, 25M damage. Telegraphed 4s in advance — only survival is Slow Field + Implode invulnerability OR retreating to arena edge</li>
+    <li>Tail Sweep + Sonar Pulse continue, faster</li>
+    <li>Death cinematic: 5s cosmic implosion, screen shifts to white, Singularity Shard spawns</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Mid-bosses (the other 1–2 bosses in v3.0)</h2>
+  <p>Smaller Map 3 bosses gate the Galactic Whale arena. Tuning placeholder — finalize after Map 3 telemetry from soft launch:</p>
+  <ul>
+    <li><b>Cosmic Hunter</b> (T7–T8 size): asteroid-themed, fast melee, drops Tier-7 Cosmic Fragment</li>
+    <li><b>Star Eater</b> (T8–T9 size, optional 3rd boss): solar flares + gravitational pull attacks, drops Tier-7 Cosmic Fragment (alternate path to Whale arena)</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px">Either Cosmic Hunter or Star Eater (or both) drops the Tier-7 Material that unlocks the Whale arena. Two bosses = parallel paths; player can pick which one to grind.</p>
+</div>
+
+<div class="card">
+  <h2>Boss Speedrun LBs — finally justified</h2>
+  <p>v1.2 ships one global LB. v3.0 has 3+ bosses, which finally justifies per-boss speedrun leaderboards.</p>
+  <ul>
+    <li>Per-boss weekly LBs: Galactic Whale, Cosmic Hunter, Star Eater</li>
+    <li>Top 10 weekly = boss-specific cosmetic crown</li>
+    <li>Whale crown is the most prestigious — wears a small whale model on top of the player's nameplate</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Why now:</b> at v1.2 we had 1 boss = 1 LB was enough. At v3.0 we have 3+ bosses, so per-boss LBs become a real strategy layer (different pet kits = different times per boss).</p>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li>Modify: <code>BossData.luau</code> — add Galactic Whale, Cosmic Hunter, Star Eater definitions</li>
+    <li>Modify: <code>BossManager.luau</code> — multi-phase support (P1 → P2 → P3 transitions)</li>
+    <li>New: <code>BossPhaseController.luau</code> — phase transitions, ambient music swap, attack rotation per phase</li>
+    <li>New: <code>SpeedrunLBManager.luau</code> — per-boss LBs, weekly resets, crown grants</li>
+    <li>New ad creative source: 30+ second Whale fight footage</li>
+  </ul>
+</div>

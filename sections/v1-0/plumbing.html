@@ -1,0 +1,257 @@
+<div class="card warn">
+  <h2>Why this is here, not in a "future" tab</h2>
+  <p>These items aren't features — they're requirements for v1.0 to not embarrass us. Server clamp = anti-exploit. BigNum = score breaks past trillion otherwise. FTUE = nobody finishes a game with no onboarding. Ship them <i>before</i> the player-facing v1.0 work starts.</p>
+</div>
+
+<!-- ============= TECH DEBT ============= -->
+<div class="card">
+  <h2>Tech debt — must clear before v1.0</h2>
+  <ul>
+    <li><code>TextChatService.CharacterCoreBackupOld</code> syntax error line 141 — DELETE instance</li>
+    <li><code>_HawknetLoader</code> dev HTTP bridge — DELETE before ad push (security)</li>
+    <li>Nuke duplicate (Marketplace.Nuke + Atom) — disable Atom path</li>
+    <li>Atom legacy <code>wait()</code> / <code>delay()</code> + globals — replace with <code>task.wait</code> + locals</li>
+    <li><code>CoreRequests.UpdateSize</code> server clamp: <code>math.clamp(s, 0, BestSize*1.2 + 1e6)</code></li>
+    <li>Dead server <code>Hitbox.Touched</code> leak in <code>CoreGameplay.luau</code> — disconnect on <code>CharacterRemoving</code></li>
+  </ul>
+  <div class="verify"><b>Verify:</b> <code>validate_scripts</code> clean · undeclared-global warns gone · only one Nuke path fires · UpdateSize rejects 9999× injection · HUD reads cleanly on mobile.</div>
+</div>
+
+<!-- ============= PROFILETEMPLATE ============= -->
+<div class="card">
+  <h2>ProfileTemplate v4 — single Sprint 0 commit</h2>
+  <p><code>ProfileService:Reconcile()</code> handles additive fields cleanly — no migration code needed for existing players. Old <code>DailyChallenges_v1</code> DataStore stays untouched; <code>Quests_v2</code> is fresh.</p>
+  <pre><code>-- FTUE
+FTUEDone = false, FTUECompletedAt = 0,
+
+-- Streaks / Devours
+MaxStreak = 0, StreakTrails = {}, Devours = 0,
+
+-- Run-Resume / Cheat Death
+LastCheatDeath = 0, RunResumeFreeUsedAt = 0,
+
+-- Season Pass (used in v1.1)
+SeasonId = "S1_2026",
+SeasonXP = 0,
+SeasonTier = 0,
+SeasonPassOwned = false,
+SeasonClaimed = {},
+
+-- Cosmetics earned (LB crowns / auras)
+Cosmetics = {},
+
+-- PETS
+Pets = {},                          -- {[uuid] = {petId, level, xp, variant, equipped, lockedAt, hatchedAt}}
+EquippedPets = {nil, nil, nil, nil, nil, nil},
+PetSlotsUnlocked = 1,
+EggsHatched = 0,
+LifetimeShinies = 0,
+PetCoins = 0,
+AutoHatchOwned = false,
+
+-- REBIRTH
+Rebirths = 0,
+RebirthAuraColor = "",
+PrestigeTitle = "",
+
+-- QUESTS
+Quests = {
+  Daily = {},
+  Weekly = {},
+  ClaimedAt = {},
+  FreezeTokens = 0,
+  Streak = 0,
+  LastClaimDay = 0,
+  D7RewardClaimed = false,
+},
+
+-- MATERIALS (boss drops, gates map progression)
+Materials = {},                     -- {[materialId] = count}
+
+-- BOSSES
+BossKills = {},                     -- {[bossId] = totalKills}
+BossSpeedruns = {},                 -- {[bossId] = bestTimeSeconds}  (used in v1.2)
+
+-- Audit gap fix
+RobuxSpent = 0,</code></pre>
+</div>
+
+<!-- ============= BIGNUM ============= -->
+<div class="card">
+  <h2>BigNum library + suffix formatter</h2>
+  <p>Score / economy math via Gigantix or Infinite Number Library drop-in. Display via suffix formatter (k/M/B/T/Qa/Qi/Sx/Sp/Oc/No/Dc/Un…).</p>
+  <ul>
+    <li>Math precision past Lua's 2^53 limit — handled.</li>
+    <li>Display past trillion — handled.</li>
+    <li>Player physics size stays as a regular float for perf. BigNum is for score / economy / leaderboards only.</li>
+    <li>Multipliers and comparisons go through BigNum API.</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px">Files: <code>ReplicatedStorage/Modules/BigNum.luau</code> + <code>ReplicatedStorage/Modules/NumFormat.luau</code>. DataStore migration: existing numeric scores convert to BigNum on first load.</p>
+</div>
+
+<!-- ============= FTUE ============= -->
+<div class="card note">
+  <h2>FTUE Gate — 5 steps, ends in forced first hatch</h2>
+  <p>New account spawns into FTUE, completes 5 steps in &lt; 60s. <b>Final step = forced first egg hatch.</b> Pet equipped. Pet orbiting on first lobby return.</p>
+  <p style="color:var(--ink-dim);font-size:12.5px">FTUE step 6 hatches a free Starter Egg as the reward (instead of Diamonds). Pet equip = the strongest possible "this is what your game is about" signal at minute 1. Highest-ROI moment in the entire game — polish hard.</p>
+</div>
+
+<!-- ============= FEELBUS ============= -->
+<div class="card">
+  <h2>FeelBus — the gameplay-feel backbone</h2>
+  <p>Single client-side service all gameplay systems emit into. Submodules:</p>
+  <ul>
+    <li><code>CameraShaker</code></li>
+    <li><code>HitStop</code></li>
+    <li><code>SlowMo</code></li>
+    <li><code>HapticDriver</code></li>
+  </ul>
+  <p>Bindable: <code>FeelBus_Internal</code>. All cinematic, hatch, devour, level-up, kill, mythic, pet-ability events go through this.</p>
+  <p style="color:var(--ink-mute);font-size:12.5px"><b>Why it's plumbing:</b> every future cinematic / cosmetic / juice item depends on FeelBus existing. Don't ship features that emit into nothing.</p>
+</div>
+
+<!-- ============= MATERIALS ============= -->
+<div class="card">
+  <h2>Materials at v1.0 — keys, not an economy</h2>
+  <p>Three currencies:</p>
+  <ul>
+    <li><b>Diamonds</b> — earned in arena, spent on skin crates and impulse SKUs</li>
+    <li><b>PetCoins</b> — earned in arena, spent on egg hatches</li>
+    <li><b>Materials</b> — dropped from bosses, spent on map unlocks</li>
+  </ul>
+  <p>At v1.0: one material type, drops from one boss, unlocks one future map. <b>No crafting tree, no tiers, no economy.</b> Expansion <a href="#v3-0/map3">v3.0</a>.</p>
+  <pre><code>Materials = {},     -- {[materialId] = count}</code></pre>
+</div>
+
+<!-- ============= RUN RESUME ============= -->
+<div class="card">
+  <h2>Run-Resume + rewarded-video revive</h2>
+  <p>Death screen gets 3 buttons:</p>
+  <ul>
+    <li>Free revive (1×/24h, ProfileTemplate <code>RunResumeFreeUsedAt</code>)</li>
+    <li>Paid revive (impulse SKU)</li>
+    <li>Rewarded video revive — minimum monetization surface, must ship</li>
+  </ul>
+</div>
+
+<!-- ============= REMOTES ============= -->
+<div class="card">
+  <h2>Remotes — new for v1.0</h2>
+  <h3>New RemoteEvents (in <code>ReplicatedStorage.Remotes</code>)</h3>
+  <ul>
+    <li><code>PulseEvent</code></li>
+    <li><code>LevelUpEvent</code></li>
+    <li><code>PetEvent</code> — actions: hatch / equip / unequip / level / delete / lock</li>
+    <li><code>EggHatchEvent</code> — server → client cinematic trigger</li>
+    <li><code>QuestEvent</code> — actions: claim / refresh</li>
+    <li><code>RebirthEvent</code></li>
+    <li><code>BossEvent</code> — actions: spawn / attack / hit / kill / retreat / materialDrop</li>
+    <li><code>MaterialEvent</code> — actions: granted / spent / inventoryUpdate</li>
+  </ul>
+
+  <h3>Action strings on existing <code>Request</code></h3>
+  <ul>
+    <li><code>RunBackupOffer</code></li>
+    <li><code>DevourCam</code></li>
+    <li><code>MythicDrop</code></li>
+    <li><code>BotKilled</code></li>
+    <li><code>TierBreakthrough</code></li>
+  </ul>
+
+  <h3>Bindable</h3>
+  <ul>
+    <li><code>FeelBus_Internal</code></li>
+  </ul>
+
+  <p style="color:var(--ink-dim);font-size:12.5px"><b>Hard rule:</b> Action-string routing on existing remotes preferred over new RemoteEvents. Only add a new RemoteEvent when the lifecycle is genuinely independent (Pets, Quests, Rebirth qualify).</p>
+</div>
+
+<!-- ============= FILES ============= -->
+<div class="card">
+  <h2>Files to create — full v1.0 manifest</h2>
+  <h3>Pets</h3>
+  <ul>
+    <li><code>ReplicatedStorage/Modules/PetsData.luau</code></li>
+    <li><code>ServerScriptService/Modules/PetManager.luau</code></li>
+    <li><code>ServerScriptService/Modules/EggSystem.luau</code></li>
+    <li><code>ReplicatedStorage/Modules/PetVisualController.luau</code></li>
+    <li><code>ReplicatedStorage/Modules/PetAbilities.luau</code></li>
+  </ul>
+  <h3>Rebirth</h3>
+  <ul>
+    <li><code>ServerScriptService/Modules/RebirthManager.luau</code></li>
+  </ul>
+  <h3>Quests</h3>
+  <ul>
+    <li><code>ReplicatedStorage/Modules/QuestPool.luau</code></li>
+    <li><code>ServerScriptService/QuestManager.server.luau</code> (renames + replaces <code>DailyChallenges.server.luau</code>)</li>
+  </ul>
+  <h3>Bosses + Combat + Materials</h3>
+  <ul>
+    <li><code>ServerScriptService/Modules/BossManager.luau</code></li>
+    <li><code>ReplicatedStorage/Modules/BossData.luau</code></li>
+    <li><code>ReplicatedStorage/Modules/CombatDamage.luau</code></li>
+    <li><code>ReplicatedStorage/Modules/ConsumptionState.luau</code></li>
+    <li><code>ReplicatedStorage/Modules/MaterialsData.luau</code></li>
+    <li><code>ServerScriptService/Modules/MaterialsManager.luau</code></li>
+  </ul>
+  <h3>VFX / Feel</h3>
+  <ul>
+    <li><code>ReplicatedStorage/Assets/CharacterModules/TornadoEngine/InhaleLayer.luau</code></li>
+    <li>FeelBus + submodules (CameraShaker, HitStop, SlowMo, HapticDriver)</li>
+  </ul>
+  <h3>Numbers</h3>
+  <ul>
+    <li><code>ReplicatedStorage/Modules/BigNum.luau</code></li>
+    <li><code>ReplicatedStorage/Modules/NumFormat.luau</code></li>
+  </ul>
+  <h3>Theme + utility</h3>
+  <ul>
+    <li><code>ReplicatedStorage/Modules/Theme.luau</code></li>
+    <li><code>RewardedVideoManager</code></li>
+  </ul>
+</div>
+
+<!-- ============= FIREBASE ============= -->
+<div class="card">
+  <h2>Firebase events — v1.0 minimum</h2>
+  <h3>Pets</h3>
+  <ul>
+    <li><code>pet_hatch {petId, tier, variant, eggType, runtimeSession, totalLifetime}</code></li>
+    <li><code>pet_equip {petId, slot}</code></li>
+    <li><code>pet_level_up {petId, newLevel}</code></li>
+    <li><code>egg_purchase {eggType, quantity, currency, cost}</code></li>
+    <li><code>auto_hatch_purchase</code></li>
+    <li><code>mythic_hatch {petId, hatcherUserId, runtimeMinutes}</code></li>
+  </ul>
+  <h3>Rebirth / Quests</h3>
+  <ul>
+    <li><code>rebirth {newCount, runtimeMinutesSinceLastRebirth, equippedPetCount}</code></li>
+    <li><code>quest_offered / quest_claimed / quest_expired</code></li>
+    <li><code>freeze_token_burned {streakSaved}</code></li>
+  </ul>
+  <h3>Bosses + Materials</h3>
+  <ul>
+    <li><code>boss_engaged / boss_killed / boss_retreated / boss_killed_player</code></li>
+    <li><code>material_granted / material_spent</code></li>
+  </ul>
+</div>
+
+<!-- ============= E2E VERIFY ============= -->
+<div class="card success">
+  <h2>End-to-end verification — pre-ship checklist</h2>
+  <ol>
+    <li><b>Cold start:</b> spawns into FTUE, 5 steps in &lt; 60s, FINAL STEP forces first egg hatch. Pet equipped. Pet orbiting on first lobby return.</li>
+    <li><b>First arena run:</b> Map 1 lobby Play pulses, podiums spinning. Drop in. Eat objects → tier SFX scales + camera shake. Equipped pet visibly reacts.</li>
+    <li><b>HP consumption:</b> small player vs too-big object → small puff. At-tier → solid chew with sheds. Above-tier → instant pull.</li>
+    <li><b>Mid-run:</b> Pulses fire, paying PetCoins + SXP. Big devour → cinematic + slow-mo. Pet abilities castable.</li>
+    <li><b>Map 2 portal:</b> open from start. Walk through, land in Map 2.</li>
+    <li><b>First boss:</b> player approaches arena, sees retreat portal at the back. Engages boss. Touch = both sides damage. Lash (red ring) + Spit (3 projectiles) telegraphs. Pet abilities castable. Score visibly drops on hit. Kill → material banks instantly.</li>
+    <li><b>Death:</b> Run-Resume (free / paid / ad). Decline → return to lobby.</li>
+    <li><b>Lobby return:</b> PetCoins paid. Materials banked. Hatch new egg → reveal cinematic.</li>
+    <li><b>Reach Level 50:</b> Rebirth prompt shows full preview. Confirm → cinematic → +1 pet slot, new aura visible.</li>
+    <li><b>Quest engine:</b> Daily claimed → 23h timer. Wait 23h → new quests appear. Skip a day → freeze token consumed.</li>
+    <li><b>Mobile sim:</b> All HUD respects safe-area, sprint reachable, haptics fire on consume / pet hatch / level / mythic / boss hit. FPS ≥ 30 with InhaleLayer + boss VFX at quality tier 3.</li>
+    <li><b>Output log:</b> zero errors, zero infinite-yield warns, zero undeclared-global warns.</li>
+  </ol>
+</div>

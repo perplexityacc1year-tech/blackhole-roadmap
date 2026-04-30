@@ -1,0 +1,91 @@
+<div class="card warn">
+  <h2>Hard rule — ship the safety net before the feature</h2>
+  <p>Trading is a moderation nightmare in kids' games. Scam-prevention, 2-step accept, and audit logs are <b>not optional</b>. They ship at the same time as the trade button or trading doesn't ship at all.</p>
+</div>
+
+<div class="card">
+  <h2>Pet trading — direct player-to-player</h2>
+  <ul>
+    <li>Lobby trade prompt: walk up to another player → ProximityPrompt "Trade with [Player]"</li>
+    <li>Both players open trade window. Each adds pets to their offer slots (max 4 per side).</li>
+    <li>Both must lock-in. Then both must hit final-confirm. Either party can cancel any time before final-confirm.</li>
+    <li><b>2-step accept:</b> after both lock-in, the offer panel highlights for 3 seconds before final-confirm enables. Prevents last-second swap scams.</li>
+    <li>Server-authoritative — items move atomically, never halfway</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Scam prevention</h2>
+  <ul>
+    <li><b>Lock-in delay</b> — if either player changes offer after lock-in, both must re-lock</li>
+    <li><b>Pet preview</b> — hover any pet in the offer to see full stats (level, variant, multipliers)</li>
+    <li><b>Variant warnings</b> — if a pet variant is much rarer/commoner than the matched pet on the other side, banner warns "uneven trade — review carefully"</li>
+    <li><b>Rate limit</b> — max 10 trades per player per day (prevents trading-bot accounts)</li>
+    <li><b>Block list integration</b> — Roblox-blocked players can't initiate trades with you</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Trade history audit log</h2>
+  <ul>
+    <li>Every trade logged server-side with both player IDs, timestamps, and full pet manifests</li>
+    <li>Players can view their own last 30 days of trades in the trade window's "History" tab</li>
+    <li>Customer support can audit any trade by ID for dispute resolution</li>
+    <li>Stored in DataStore + Firebase mirror</li>
+  </ul>
+  <p style="color:var(--ink-mute);font-size:12.5px"><b>Why this matters:</b> "I lost my Mythic in a scam trade" is the highest-pain-per-ticket support issue in kids' Roblox. Audit log makes it a 30-second fix instead of a 30-minute investigation.</p>
+</div>
+
+<div class="card">
+  <h2>Materials trading — gated launch</h2>
+  <p>Materials become tradeable in v2.0, but with restrictions:</p>
+  <ul>
+    <li>Only Tier-3 Material at launch (the v1.0 boss drop)</li>
+    <li>Cap: 3 materials per trade max (prevents whales bulk-buying material progression)</li>
+    <li>Can't trade materials within first 24h of obtaining (anti-flip cooldown)</li>
+  </ul>
+  <p style="color:var(--ink-dim);font-size:12.5px">Tighten or relax based on observed economy data. If material trading is breaking Map 3 progression pacing, dial it back.</p>
+</div>
+
+<div class="card warn">
+  <h2>What's NOT tradeable</h2>
+  <ul>
+    <li>Currencies (PetCoins, Diamonds) — never tradeable</li>
+    <li>Skins — never at v2.0; revisit if cosmetic economy stabilizes</li>
+    <li>Quests / Season Pass progress — never</li>
+    <li>Pets within 1 hour of hatching (anti-flip cooldown)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>UI</h2>
+  <table>
+    <thead><tr><th>UI</th><th>Studio path</th><th>Required children</th></tr></thead>
+    <tbody>
+      <tr><td>Trade Window</td><td><code>Windows.Trade</code></td><td>YourOffer (4 slots), TheirOffer (4 slots), LockButton, ConfirmButton, HistoryTab, CancelButton, WarningBanner</td></tr>
+      <tr><td>Trade Prompt</td><td><code>Workspace.Player.HumanoidRootPart.TradePrompt</code></td><td>ProximityPrompt</td></tr>
+      <tr><td>Trade History</td><td>Tab in Trade Window</td><td>List of past 30 trades, each clickable for full manifest</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Files</h2>
+  <ul>
+    <li><code>ServerScriptService/Modules/TradeManager.luau</code> — atomic trade execution, lock-in flow</li>
+    <li><code>ServerScriptService/Modules/TradeAuditLog.luau</code> — DataStore + Firebase</li>
+    <li><code>ReplicatedStorage/Modules/TradeValidator.luau</code> — variant warnings, rate limits, cooldown checks</li>
+    <li><code>TradeUI.client.luau</code> — controller</li>
+    <li>New remote: <code>TradeEvent</code> — actions: invite / decline / addItem / removeItem / lock / confirm / cancel</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Firebase events</h2>
+  <ul>
+    <li><code>trade_initiated {playerA, playerB}</code></li>
+    <li><code>trade_completed {playerA, playerB, manifestA, manifestB, durationSec}</code></li>
+    <li><code>trade_cancelled {by, reason}</code></li>
+    <li><code>trade_disputed {tradeId, reporter}</code> — flags for CS review</li>
+  </ul>
+</div>
