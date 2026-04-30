@@ -3,21 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0f">
 <title>BlackHole — Build Roadmap</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 <div class="app">
 
 <aside class="nav">
-  <div class="brand">BlackHole</div>
-  <div class="sub">Voidium Games · Build Roadmap</div>
+  <div class="brand-block">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>BlackHole</span>
+    </div>
+    <div class="sub">Voidium Games · Build Roadmap</div>
+  </div>
 
   <div class="nav-group">Plan</div>
   <a class="nav-link active" data-s="overview">Overview</a>
+  <a class="nav-link" data-s="launch">Launch Plan</a>
+  <a class="nav-link" data-s="updates">Future Updates</a>
   <a class="nav-link" data-s="timeline">Timeline</a>
   <a class="nav-link" data-s="deps">Dependencies</a>
-  <a class="nav-link" data-s="sprints">Sprints</a>
 
   <div class="nav-group">Worlds</div>
   <a class="nav-link" data-s="maps">Maps</a>
@@ -28,6 +37,7 @@
   <a class="nav-link" data-s="pets">Pets</a>
   <a class="nav-link" data-s="rebirth">Rebirth</a>
   <a class="nav-link" data-s="quests">Quests</a>
+  <a class="nav-link" data-s="pulses">Pulses</a>
   <a class="nav-link" data-s="vfx">VFX / Tornado</a>
 
   <div class="nav-group">Spec</div>
@@ -36,12 +46,12 @@
 
   <div class="footer">
     PvE journey across the universe.<br>
-    No PvP. Map 3 deferred.
+    No PvP · Map 3 deferred.
   </div>
 </aside>
 
 <main class="content" id="content">
-  <div class="loading">Loading…</div>
+  <div class="loading">Loading</div>
 </main>
 
 </div>
@@ -52,15 +62,15 @@
 
   async function load(name){
     links.forEach(l => l.classList.toggle('active', l.dataset.s === name));
-    content.innerHTML = '<div class="loading">Loading…</div>';
+    content.innerHTML = '<div class="loading">Loading</div>';
     try {
       const res = await fetch('sections/' + name + '.html', {cache: 'no-store'});
       if (!res.ok) throw new Error('not found');
       content.innerHTML = await res.text();
-      window.scrollTo({top: 0});
+      window.scrollTo({top: 0, behavior: 'instant'});
       try { history.replaceState(null, '', '#' + name); } catch(e){}
     } catch(err) {
-      content.innerHTML = '<div class="card"><h2>Section not found</h2><p>Could not load <code>sections/' + name + '.html</code>.</p><p style="color:var(--ink-mute);font-size:12px">Note: most browsers block <code>fetch()</code> on local files. Serve this folder over HTTP — e.g. run <code>python -m http.server</code> in this directory and visit <code>http://localhost:8000</code>.</p></div>';
+      content.innerHTML = '<div class="card"><h2>Section not found</h2><p>Could not load <code>sections/' + name + '.html</code>.</p><p style="color:var(--ink-mute);font-size:12px">Note: most browsers block <code>fetch()</code> on local files. Serve this folder over HTTP — run <code>python -m http.server</code> in this directory.</p></div>';
     }
   }
 
@@ -68,6 +78,11 @@
     e.preventDefault();
     load(l.dataset.s);
   }));
+
+  window.addEventListener('hashchange', () => {
+    const n = (location.hash || '#overview').replace('#','');
+    load(n);
+  });
 
   const initial = (location.hash || '#overview').replace('#','');
   load(initial);

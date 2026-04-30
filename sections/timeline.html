@@ -1,12 +1,13 @@
 <header class="page">
   <h1>Timeline</h1>
-  <div class="meta">8 sprints, ~7–8 weeks. Map 3 deferred. Each row is a track.</div>
+  <div class="meta">8 sprints, ~7–8 weeks to ship. S0–S7 is launch. S8+ is post-launch live ops.</div>
 </header>
 
 <div class="card">
+  <h2>Gantt</h2>
   <div class="gantt">
     <div></div>
-    <div class="hdr">S0<br><small style="color:var(--ink-mute);font-size:9px">2d</small></div>
+    <div class="hdr">S0</div>
     <div class="hdr">W1</div>
     <div class="hdr">W2</div>
     <div class="hdr">W3</div>
@@ -16,13 +17,13 @@
     <div class="hdr">W7+8</div>
 
     <div class="row-label">Tech Debt</div>
-    <div class="cell"><div class="bar s0">S0.1–S0.6 + ProfileTemplate</div></div>
+    <div class="cell"><div class="bar s0">S0 + ProfileTemplate</div></div>
     <div class="cell"></div><div class="cell"></div><div class="cell"></div>
     <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
 
     <div class="row-label">Feel / VFX</div>
     <div class="cell"></div>
-    <div class="cell"><div class="bar s1">FeelBus + InhaleLayer</div></div>
+    <div class="cell"><div class="bar s1">FeelBus + Inhale</div></div>
     <div class="cell"></div>
     <div class="cell"><div class="bar s3">Tier-Breakthrough</div></div>
     <div class="cell"></div><div class="cell"></div>
@@ -59,16 +60,16 @@
     <div class="cell"><div class="bar s4">Revamp + Mini-boss + Materials</div></div>
     <div class="cell"></div><div class="cell"></div><div class="cell"></div>
 
-    <div class="row-label">Rebirth / Quests / Spectate</div>
+    <div class="row-label">Rebirth / Quests</div>
     <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
-    <div class="cell"><div class="bar s4">R + Q + V</div></div>
+    <div class="cell"><div class="bar s4">R + Q + D7 milestone</div></div>
     <div class="cell"></div><div class="cell"></div><div class="cell"></div>
 
     <div class="row-label">Cross-server</div>
     <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
     <div class="cell"><div class="bar s5">E5 LB only</div></div>
     <div class="cell"></div>
-    <div class="cell"><div class="bar s8">GlobalTicker + Speedrun LB</div></div>
+    <div class="cell"><div class="bar s8">GlobalTicker + Speedrun (post)</div></div>
 
     <div class="row-label">Monetization</div>
     <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
@@ -76,50 +77,25 @@
     <div class="cell"><div class="bar s5">Starter + OfferSlot</div></div>
     <div class="cell"></div>
 
-    <div class="row-label">Soft launch</div>
+    <div class="row-label">Soft launch + Ad burn</div>
     <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
     <div class="cell"></div><div class="cell"></div><div class="cell"></div>
-    <div class="cell"><div class="bar s7">Soak + Tune</div></div>
-
-    <div class="row-label">Ad burn</div>
-    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
-    <div class="cell"></div><div class="cell"></div><div class="cell"></div>
-    <div class="cell"><div class="bar s8">Spend + LiveOps + Map 3 plan</div></div>
+    <div class="cell"><div class="bar s7">Soak · Tune · Ship · Spend</div></div>
   </div>
 </div>
 
 <div class="card">
-  <h2>Ad spend allocation — Sprint 8 ($2,000)</h2>
-  <table>
-    <thead><tr><th>Channel</th><th>Budget</th><th>Notes</th></tr></thead>
-    <tbody>
-      <tr><td>Sponsored Experiences</td><td class="num">$1,200 (60%)</td><td>Action / IO tag, mobile-weighted, $0.20–0.30 CPP. Boss-fight footage as primary creative.</td></tr>
-      <tr><td>Search Ads</td><td class="num">$500 (25%)</td><td>Keywords: eat, grow, blob, simulator, journey, boss</td></tr>
-      <tr><td>Immersive Ads</td><td class="num">$300 (15%)</td><td>In-world billboards for awareness</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="card">
-  <h2>Live-ops cadence (post-launch)</h2>
-  <ul>
-    <li>Weekly LB reset cron — Mon 00:00 UTC</li>
-    <li>Weekly featured egg rotation</li>
-    <li>Weekly Boss Speedrun ladder reset</li>
-    <li>Bi-weekly limited skin drop</li>
-    <li>Monthly pet drop — 4-pet cohort, exclusive variant</li>
-  </ul>
-</div>
-
-<div class="card">
-  <h2>Deferred to post-launch (in priority order)</h2>
-  <ol>
-    <li><b>Map 3</b> — full re-discussion. Galactic whale, 2–3 bosses, universe-secret arc.</li>
-    <li>Cross-server GlobalTicker (E6) + Boss Speedrun Leaderboards — Sprint 8 post-launch</li>
-    <li>Trading system — after collection depth + 4–6 week runway</li>
-    <li>Squads — after pets+arena loop validates D7 metrics</li>
-    <li>BlackHole+ subscription — after 6 months of monthly skin assets queued</li>
-    <li>Push notifications — after one full season cycle of opt-in telemetry</li>
-    <li>Map 4+ — TBD verb design</li>
-  </ol>
+  <h2>Phase split</h2>
+  <div class="grid two">
+    <div>
+      <h3>Launch Plan (S0–S7)</h3>
+      <p>Everything required to ship. UI revamp · pets · HP consumption · pulses · Map 2 + boss · materials · rebirth · quests · monetization skeleton · polish · soft launch.</p>
+      <p><a href="#launch">→ See Launch Plan</a></p>
+    </div>
+    <div>
+      <h3>Future Updates (S8+)</h3>
+      <p>Post-launch live ops, in priority order: ad burn + GlobalTicker + Boss Speedrun LBs → Map 3 → D30 streaks → trading → squads → subscription → push notifs → Map 4+.</p>
+      <p><a href="#updates">→ See Future Updates</a></p>
+    </div>
+  </div>
 </div>

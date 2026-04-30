@@ -1,0 +1,204 @@
+<header class="page">
+  <h1>Launch Plan</h1>
+  <div class="meta">Everything required to ship BlackHole. ~7 weeks. Sprints 0–5 build the game, Sprint 6 polishes &amp; cuts ad creatives, Sprint 7 is soft launch + telemetry tuning.</div>
+</header>
+
+<div class="phase-header">
+  <div class="badge">Launch Phase</div>
+  <div class="info">
+    <h2>Ship the core loop</h2>
+    <p class="desc">UI revamp · pets · pulses · Map 2 + first boss · rebirth · quests · monetization skeleton.</p>
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- SPRINT 0 -->
+<div class="sprint s0">
+  <div class="head">
+    <h3>Sprint 0 — Tech Debt</h3>
+    <span class="week">2 days · must precede everything</span>
+  </div>
+  <ul>
+    <li>S0.1 <code>TextChatService.CharacterCoreBackupOld</code> syntax error line 141 — DELETE instance</li>
+    <li>S0.2 <code>_HawknetLoader</code> dev HTTP bridge — DELETE before ad push (security)</li>
+    <li>S0.3 Nuke duplicate (Marketplace.Nuke + Atom) — disable Atom path</li>
+    <li>S0.4 Atom legacy <code>wait()</code> / <code>delay()</code> + globals — replace with <code>task.wait</code> + locals</li>
+    <li>S0.5 <code>CoreRequests.UpdateSize</code> server clamp: <code>math.clamp(s, 0, BestSize*1.2 + 1e6)</code></li>
+    <li>S0.6 Dead server <code>Hitbox.Touched</code> leak in <code>CoreGameplay.luau</code> — disconnect on <code>CharacterRemoving</code></li>
+    <li class="star">ProfileTemplate migration — single commit, all v4 fields (pets / rebirth / quests / materials / D7 reward)</li>
+    <li class="star">BigNum library integration — Gigantix / Infinite Number Library for score / economy math. Suffix formatter (M/B/T/Qa/Qi/Sx…). Migrate existing scores on load.</li>
+  </ul>
+  <div class="verify"><b>Verify:</b> <code>validate_scripts</code> clean · undeclared-global warns gone · only one Nuke path fires · UpdateSize rejects 9999× injection · HUD reads cleanly on mobile.</div>
+</div>
+
+<!-- ============================================================= -->
+<!-- SPRINT 1 -->
+<div class="sprint s1">
+  <div class="head">
+    <h3>Sprint 1 — Foundation, Feel, Style</h3>
+    <span class="week">Week 1</span>
+  </div>
+  <ul>
+    <li class="star">F1 FeelBus scaffolds (CameraShaker / HitStop / SlowMo / HapticDriver)</li>
+    <li class="star">F4 TornadoEngine InhaleLayer rewrite — the headline VFX work</li>
+    <li>F3 Tier-based eat SFX (10 tier sound packs)</li>
+    <li>F5 Bot crunch + kill roar (foundation for boss-hit VFX)</li>
+    <li>A2 Mobile / safe-area pass</li>
+    <li>G3 Theme module — color / font / size tokens (chunky cartoony-stylish)</li>
+    <li>A1 FTUE Gate (UI shell, 5 steps)</li>
+    <li class="star">Style lock-in — pin Lego-cartoony reference + chunky UI spec. All Map 1 / Map 2 / lobby / pets / UI follows from this single reference.</li>
+  </ul>
+  <div class="verify"><b>Verify:</b> Solo playtest. Eat objects → tier SFX scales, FeelBus shake + inhale layer satisfying, FPS holds on mobile sim. New account spawns into FTUE, completes 5 steps in &lt; 60s.</div>
+</div>
+
+<!-- ============================================================= -->
+<!-- SPRINT 2 -->
+<div class="sprint s2">
+  <div class="head">
+    <h3>Sprint 2 — Pets &amp; HP Consumption</h3>
+    <span class="week">Week 2</span>
+  </div>
+  <ul>
+    <li class="star">F0 HP-based consumption — <code>TornadoEngine.applyEatEffect()</code> branches on size ratio. Sheds at 90/75/50/25/0%. <code>MaxSize</code> + <code>MinRatio</code> attributes.</li>
+    <li class="star">P1 PetsData + 60 pets (already authored — import + tag)</li>
+    <li class="star">P2 PetManager + EggSystem (server-authoritative)</li>
+    <li>P4 Pet equip + active multipliers in DiamondManager + PullRadius</li>
+    <li>P3 Eggs in lobby (Starter / Standard / Premium) at <code>Workspace.Lobby.EggIsland</code></li>
+    <li>P7 Pet UI wire-up</li>
+    <li>A1 FTUE step 6: hatch first Starter Egg as final reward</li>
+  </ul>
+  <div class="verify"><b>Verify:</b> Brand-new account: completes FTUE → forced first hatch → equipped → arena → returns wanting more. Skyscraper test: ratio 0.05 = no effect, 0.20 = slow chew, 0.80 = solid chew, 3.0 = one-shot.</div>
+</div>
+
+<!-- ============================================================= -->
+<!-- SPRINT 3 -->
+<div class="sprint s3">
+  <div class="head">
+    <h3>Sprint 3 — Cinematic, Pulses, Pet Abilities</h3>
+    <span class="week">Week 3</span>
+  </div>
+  <ul>
+    <li class="star">F2 Tier-Breakthrough Cinematic — fires on first threshold-shed of new tier in run</li>
+    <li class="star">B6 / A5 PulseManager + PulseHUD (3 cards visible per run)</li>
+    <li class="star">P5 Pet abilities — Gravity Crush, Tier Skip, Cosmic Inhale, Tier Lock, Mass Drain, Implode, Singularity Snap, Dash, Slow Field</li>
+    <li class="star">P9 Mythic hatch cinematic (reuses F2 cam patterns — local only at launch, no cross-server broadcast yet)</li>
+    <li>P6 Pet leveling (% of arena score → pet XP)</li>
+    <li>B1 Level UI + LevelUpEvent</li>
+    <li>A4 Lobby Play CTA + skin podium + pet podium showcase</li>
+  </ul>
+  <div class="verify"><b>Verify:</b> 20-min playtest. 3 pulses fire and pay. Pet abilities castable on cooldown — Dash blink, Slow Field places lingering AOE. Equipped pet gains XP visibly. Devour fires cinematic with shake + slow-mo.</div>
+</div>
+
+<!-- ============================================================= -->
+<!-- SPRINT 4 -->
+<div class="sprint s4">
+  <div class="head">
+    <h3>Sprint 4 — Map 2, First Boss, Materials, Rebirth, Quests</h3>
+    <span class="week">Week 4 · heavy</span>
+  </div>
+  <ul>
+    <li class="star">Map 2 revamp — density pass, boss arena placement, retreat portal</li>
+    <li class="star">BossManager + BossData + CombatDamage modules</li>
+    <li class="star">Map 2 Mini-Boss — HP 500K, Lash + Spit attacks, enrage timer, retreat portal. Tuned for 80K–250K player size.</li>
+    <li class="star">Materials economy — <code>Materials</code> ProfileTemplate field, MaterialsHUD, Materials Inventory window. Boss kill = guaranteed Tier-3 Material drop.</li>
+    <li class="star">R1 / R2 RebirthManager + UI prompt + cinematic</li>
+    <li class="star">Q1 / Q2 QuestPool + QuestManager (replaces DailyChallenges) — 3 daily quests, 23h soft-reset</li>
+    <li>Q2.5 D7 Login Milestone — Rare pet + Premium Egg on day-7 streak</li>
+    <li>Q3 Freeze tokens + streak engine</li>
+    <li>B2 Run-Resume + product</li>
+    <li>E2 Rewarded Video Revive (3rd button on death screen)</li>
+  </ul>
+  <div class="verify"><b>Verify:</b> Reach L50 → rebirth flow → confirm → reset + new aura visible. Daily quest claim → 23h timer → next day's appear → freeze token saves a missed day. Mini-boss fight: tense at 100K (kill in ~3 min), trivial at 5M (kill in &lt;30s), crushed at 20K (retreat). Material drops on kill, banks instantly.</div>
+</div>
+
+<!-- ============================================================= -->
+<!-- SPRINT 5 -->
+<div class="sprint s5">
+  <div class="head">
+    <h3>Sprint 5 — Monetization Skeleton</h3>
+    <span class="week">Week 5</span>
+  </div>
+  <ul>
+    <li>E5 MemoryStore Global Leaderboard (cut over from polling)</li>
+    <li>B4 PB Chase Bar</li>
+    <li>B5 Sub-bracket leaderboard tabs</li>
+    <li class="star">C2 Season Pass (50-tier ladder, 499 R$ / 299 R$ catch-up; XP from arena + pets + rebirth + quests + boss kills)</li>
+    <li>E1 Roblox Plus upsell prompt (free 750 R$/sub)</li>
+    <li>E2b Rewarded Video Daily Spin</li>
+    <li class="star">P8 Auto-Hatch gamepass (99 R$)</li>
+  </ul>
+  <div class="note">⏳ <b>Deferred to post-launch:</b> Cross-server GlobalTicker · Boss Speedrun Leaderboards. See <a href="#updates">Future Updates</a>.</div>
+  <div class="verify"><b>Verify:</b> Sub purchase succeeds. Auto-hatch hatches every 2s on egg pad. LB updates on score change. Season XP increments on arena / quest / rebirth events.</div>
+</div>
+
+<!-- ============================================================= -->
+<!-- SPRINT 6 -->
+<div class="sprint s5">
+  <div class="head">
+    <h3>Sprint 6 — Final Monetization, Polish, Ad Creatives</h3>
+    <span class="week">Week 6</span>
+  </div>
+  <ul>
+    <li>C8 OfferSlot (priority: Plus → SeasonPass → Starter → Weekend → Auto-Hatch → Nuke / X2Size)</li>
+    <li>C1 Starter Pack extended (249 R$ + 1 guaranteed Rare pet + 200 PC + 24h X2 + Legendary skin)</li>
+    <li>C4 Gifting + invitee bonus</li>
+    <li>C5 Weekend +50% (applies to PetCoins)</li>
+    <li>C6 Leaderboard cosmetics</li>
+    <li>C7 Skin AND Pet dupe converter</li>
+    <li>D1 Mythic Drop Cinematic (also serves Pets)</li>
+    <li>D3 Music Stingers per pet rarity · D5 Streak audio escalation</li>
+    <li class="star">Cut 40+ ad creatives — boss-fight footage primary, Mythic hatches secondary, Tier-Breakthrough cinematics tertiary</li>
+  </ul>
+  <div class="verify"><b>Verify:</b> Buy each new SKU in Studio test account. RobuxSpent + Firebase logs land. Trigger weekly LB reset → crowns granted. Pet/skin dupes convert correctly. Lobby OfferSlot rotates priority correctly.</div>
+</div>
+
+<!-- ============================================================= -->
+<!-- SPRINT 7 -->
+<div class="sprint s5">
+  <div class="head">
+    <h3>Sprint 7 — Soft Launch + Telemetry Tuning</h3>
+    <span class="week">Week 7</span>
+  </div>
+  <ul>
+    <li>3-day soft soak with current 300 CCU</li>
+    <li>Pull telemetry — primary metrics: SPUPD (1.5+) · session length (18–22) · pet equip @ 24h (70%+) · first boss kill @ 24h (50%+) · quest claim (60%+) · PetCoin earn rate · Mythic hatch frequency · boss difficulty curve</li>
+    <li>Tune Pulse weights, Run-Resume free quota, FeelBus shake intensities, pet drop rates, rebirth multipliers, boss damage values + retreat timing</li>
+  </ul>
+</div>
+
+<!-- ============================================================= -->
+<!-- LAUNCH METRICS -->
+<div class="card">
+  <h2>Launch targets — 28 days post-ship</h2>
+  <div class="grid four">
+    <div class="metric"><div class="label">Avg session</div><div class="value">18–22<small>min</small></div></div>
+    <div class="metric"><div class="label">SPUPD</div><div class="value">≥1.5</div></div>
+    <div class="metric"><div class="label">D1 retention</div><div class="value">≥30<small>%</small></div></div>
+    <div class="metric"><div class="label">D7 retention</div><div class="value">≥12–15<small>%</small></div></div>
+    <div class="metric"><div class="label">D30 retention</div><div class="value">≥6<small>%</small></div></div>
+    <div class="metric"><div class="label">FTUE complete</div><div class="value">≥80<small>%</small></div></div>
+    <div class="metric"><div class="label">Pet equip @24h</div><div class="value">≥70<small>%</small></div></div>
+    <div class="metric"><div class="label">First boss @24h</div><div class="value">≥50<small>%</small></div></div>
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- END-TO-END VERIFICATION -->
+<div class="card success">
+  <h2>End-to-end verification — pre-launch</h2>
+  <ol>
+    <li><b>Cold start:</b> spawns into FTUE, 5 steps in &lt; 60s, FINAL STEP forces first egg hatch. Pet equipped. Pet orbiting on first lobby return.</li>
+    <li><b>First arena run:</b> Map 1 lobby Play pulses, podiums spinning. Drop in. Eat objects → tier SFX scales + camera shake. Equipped pet visibly reacts.</li>
+    <li><b>HP consumption:</b> small player vs too-big object → small puff. At-tier → solid chew with sheds. Above-tier → instant pull.</li>
+    <li><b>Mid-run:</b> Pulses fire, paying PetCoins + SXP. Big devour → cinematic + slow-mo. Pet abilities castable.</li>
+    <li><b>Map 2 portal:</b> open from start. Walk through, land in Map 2.</li>
+    <li><b>First boss:</b> player approaches arena, sees retreat portal at the back. Engages boss. Touch = both sides damage. Lash (red ring) + Spit (3 projectiles) telegraphs. Pet abilities castable. Score visibly drops on hit. Kill → material banks instantly.</li>
+    <li><b>Death:</b> Run-Resume (free / paid / ad). Decline → return to lobby.</li>
+    <li><b>Lobby return:</b> PetCoins paid. Materials banked. Hatch new egg → reveal cinematic. Mythic? Full-screen reveal. Daily quest progress visible.</li>
+    <li><b>Subscription / SKU flow:</b> Try to buy 199 R$+ SKU → Plus upsell fires once. Buy Starter Pack → guaranteed Rare pet hatched immediately.</li>
+    <li><b>Reach Level 50:</b> Rebirth prompt shows full preview. Confirm → cinematic → +1 pet slot, new aura visible.</li>
+    <li><b>Quest engine:</b> Daily claimed → 23h timer. Wait 23h → new quests appear. Skip a day → freeze token consumed.</li>
+    <li><b>Mobile sim:</b> All HUD respects safe-area, sprint reachable, haptics fire on consume / pet hatch / level / mythic / boss hit. FPS ≥ 30 with InhaleLayer + boss VFX at quality tier 3.</li>
+    <li><b>Output log:</b> zero errors, zero infinite-yield warns, zero undeclared-global warns.</li>
+  </ol>
+</div>

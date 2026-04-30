@@ -1,36 +1,37 @@
 <header class="page">
   <h1>Overview</h1>
-  <div class="meta">What we're building, the rules, and the order.</div>
+  <div class="meta">What we're building, the rules, and the order. Read this first — everything else is a deeper dive into one slice.</div>
 </header>
 
 <div class="card">
   <h2>The pitch</h2>
   <p><b>You're a black hole on a journey across the universe.</b> Grow by consuming the world. Fight cosmic bosses to unlock the next map. Collect pets that power your kit. Find the secret of creation.</p>
-  <p style="color:var(--ink-dim)">PvE only. No PvP. Single-player feel with cross-server flex layers (leaderboards, Mythic broadcasts, boss speedruns).</p>
+  <p style="color:var(--ink-dim)">PvE only. No PvP. Single-player feel with cross-server flex layers (leaderboards, Mythic broadcasts, boss speedruns) added post-launch.</p>
 </div>
 
-<div class="card note">
-  <h2>Consumption is HP-based, not boolean</h2>
-  <p>Objects have HP (= their <code>maxSize</code>). Player damages it based on size ratio. As HP drops, pieces shed at thresholds (90% / 75% / 50% / 25% / 0%) and pull in via the existing pull animation. Same skyscraper plays five ways depending on player size:</p>
-  <ul>
-    <li><b>Way smaller</b> (ratio &lt; 0.10) — no effect</li>
-    <li><b>Smaller</b> (0.10 – 0.50) — slow chew, ~6s. Chip windows + top floors. Often leaves before finishing.</li>
-    <li><b>Close</b> (0.50 – 1.0) — solid chew, ~3s. Full threshold sequence. Cinematic plays during.</li>
-    <li><b>Slightly above</b> (1.0 – 2.0) — fast chew, ~1.5s</li>
-    <li><b>Way above</b> (≥ 2.0) — one-shot, instant pull</li>
-  </ul>
-  <p style="color:var(--ink-dim);font-size:12.5px">Tiers stay — they drive sounds, banners, quests, music. HP drives the consumption mechanic. See <b>VFX / Tornado → F0</b> for the spec.</p>
-</div>
+<div class="grid two">
+  <div class="card note">
+    <h2>Consumption is HP-based</h2>
+    <p>Objects have HP (= their <code>maxSize</code>). Player damages it based on size ratio. As HP drops, pieces shed at thresholds (90% / 75% / 50% / 25% / 0%).</p>
+    <ul>
+      <li><b>Way smaller</b> (&lt; 0.10) — no effect</li>
+      <li><b>Smaller</b> (0.10–0.50) — slow chew, ~6s</li>
+      <li><b>Close</b> (0.50–1.0) — solid chew, ~3s</li>
+      <li><b>Slightly above</b> (1.0–2.0) — fast chew, ~1.5s</li>
+      <li><b>Way above</b> (≥ 2.0) — one-shot</li>
+    </ul>
+  </div>
 
-<div class="card note">
-  <h2>Bosses are the gate between maps</h2>
-  <p>Each map has a boss tuned for that map's intended player size range. Boss touches you = score damage. You touch boss = HP damage. Both shrink each other. Pet abilities (ranged, dash, slow field) are your combat toolkit.</p>
-  <ul>
-    <li>Boss damage is <b>flat per-boss</b>, not size-scaled. Right size = tense fight. Way above = trivial. Way below = crushed, retreat, grow.</li>
-    <li>Boss kill drops a <b>material</b> that unlocks the next map.</li>
-    <li>Retreat portal at arena edge — opt out, keep score, try again.</li>
-  </ul>
-  <p style="color:var(--ink-dim);font-size:12.5px">See <b>Bosses</b> tab for combat spec.</p>
+  <div class="card note">
+    <h2>Bosses gate the maps</h2>
+    <p>Each map's boss is tuned for that map's intended player size range. Boss touches you = score damage. You touch boss = HP damage.</p>
+    <ul>
+      <li>Boss damage is <b>flat</b>, not size-scaled</li>
+      <li>Right size = tense fight · way above = trivial · way below = retreat</li>
+      <li>Boss kill drops a <b>material</b> that unlocks the next map</li>
+      <li>Retreat portal at arena edge — opt out, keep score</li>
+    </ul>
+  </div>
 </div>
 
 <div class="card">
@@ -50,19 +51,19 @@
       <tr><td class="num">10</td><td>Galactic</td><td>stars, nebulae, black holes</td><td class="num">~1T+</td></tr>
     </tbody>
   </table>
-  <p style="color:var(--ink-mute);font-size:11.5px;margin-top:6px">Map 1: T1–T4 (tutorial). Map 2: T4–T6 (revamp + first boss). Map 3 deferred — re-discussed after launch.</p>
+  <p style="color:var(--ink-mute);font-size:12px;margin-top:8px">Map 1: T1–T4 (tutorial). Map 2: T4–T6 (revamp + first boss). Map 3 deferred — see <a href="#updates">Future Updates</a>.</p>
 </div>
 
 <div class="card note">
   <h2>Numbers — BigNum library + suffix formatting</h2>
-  <p>No scaling compression needed. Use a BigNum library (Gigantix / Infinite Number Library) for the score / economy layer + a suffix formatter for display (M / B / T / Qa / Qi / Sx / Sp / Oc / No / Dc / Un …).</p>
+  <p>Use a BigNum library (Gigantix / Infinite Number Library) for the score / economy layer + a suffix formatter for display (M / B / T / Qa / Qi / Sx / Sp / Oc / No / Dc / Un …).</p>
   <ul>
     <li>Math precision past Lua's 2^53 limit — handled.</li>
     <li>Display past trillion — handled.</li>
     <li>Player physics size stays as a regular float for perf. BigNum is for score / economy / leaderboards only.</li>
     <li>Multipliers and comparisons go through BigNum API. One-time codebase pass.</li>
   </ul>
-  <p style="color:var(--ink-dim);font-size:12.5px">Set up in Sprint 0 alongside ProfileTemplate. DataStore migration: existing numeric scores convert to BigNum format on first load.</p>
+  <p style="color:var(--ink-dim);font-size:12.5px">Set up in Sprint 0 alongside ProfileTemplate. DataStore migration: existing numeric scores convert to BigNum on first load.</p>
 </div>
 
 <div class="card warn">
@@ -70,51 +71,32 @@
   <ul>
     <li><b>Combined multiplier ceiling</b>: skin × pet × rebirth × weekend × any other ≤ <b>200×</b>. Server-clamp in <code>DiamondManager</code>.</li>
     <li><b>Server-authoritative everything</b>. <code>CoreRequests.UpdateSize</code> must clamp: <code>math.clamp(s, 0, BestSize*1.2 + 1e6)</code>. Validate all client input.</li>
-    <li><b>Mobile FPS guard</b>: 12s minimum gap between cinematics. F4 InhaleLayer effects disabled at FPS-tier ≥ 4. Boss VFX scales per quality tier.</li>
-    <li>Every <code>Connect()</code> needs a matching <code>Disconnect()</code>. Clean per-player connections on <code>PlayerRemoving</code>.</li>
+    <li><b>Mobile FPS guard</b>: 12s minimum gap between cinematics. F4 InhaleLayer effects disabled at FPS-tier ≥ 4.</li>
+    <li>Every <code>Connect()</code> needs <code>Disconnect()</code>. Clean per-player connections on <code>PlayerRemoving</code>.</li>
     <li><code>pcall</code> every remote handler and DataStore call.</li>
     <li><code>WaitForChild()</code> always with timeout. <code>task.wait()</code> / <code>task.spawn()</code> — never bare <code>wait()</code>.</li>
-    <li>Each rebirth must unlock a <b>new power</b> (slot / aura / quest slot / egg type / tier-skip), not just bigger numbers.</li>
+    <li>Each rebirth must unlock a <b>new power</b>, not just bigger numbers.</li>
     <li>Auto-Hatch ships at launch. Skipping it is the biggest monetization mistake.</li>
     <li>Quests must include freeze tokens. Single missed day cratering D7 is the most common retention failure.</li>
     <li>Don't show pet inventory before first hatch. First-hatch wonder is the highest-ROI moment in the game.</li>
     <li>No trading at launch. Trading ships 4–6 weeks later.</li>
-    <li><b>Boss damage is flat per-boss, tied to map's intended size range.</b> Not scaled to player size.</li>
+    <li><b>Boss damage is flat per-boss</b>, not scaled to player size.</li>
   </ul>
 </div>
 
 <div class="card">
-  <h2>Build order</h2>
-  <ol>
-    <li><b>Sprint 0</b> — Tech debt (2 days)</li>
-    <li><b>Sprint 1</b> — Foundation + Feel (FeelBus, InhaleLayer, FTUE, Theme, style lock-in)</li>
-    <li><b>Sprint 2</b> — Pets foundation + HP consumption</li>
-    <li><b>Sprint 3</b> — Cinematic + Pulses + Hatch spectacle + pet abilities</li>
-    <li><b>Sprint 4</b> — Map 2 revamp + first mini-boss + materials economy + Rebirth + Quests + Spectator</li>
-    <li><b>Sprint 5</b> — Cross-server + Season Pass + Auto-Hatch + monetization SKUs</li>
-    <li><b>Sprint 6</b> — Final monetization + polish + ad creatives</li>
-    <li><b>Sprint 7</b> — Soft launch + telemetry tuning</li>
-    <li><b>Sprint 8</b> — Ad burn + live ops + plan Map 3</li>
-  </ol>
-  <p style="color:var(--ink-mute);font-size:12px;margin-top:8px">Realistic ship: ~7–8 weeks. See <b>Sprints</b> tab for tasks per sprint, <b>Timeline</b> for the visual schedule.</p>
-</div>
-
-<div class="card">
-  <h2>Targets — 28 days post-launch</h2>
-  <table>
-    <thead><tr><th>Metric</th><th>Target</th></tr></thead>
-    <tbody>
-      <tr><td>Avg session length</td><td class="num">18–22 min</td></tr>
-      <tr><td>SPUPD (sessions per user per day)</td><td class="num">≥ 1.5</td></tr>
-      <tr><td>D1 retention</td><td class="num">≥ 30%</td></tr>
-      <tr><td>D7 retention</td><td class="num">≥ 12–15%</td></tr>
-      <tr><td>D30 retention</td><td class="num">≥ 6%</td></tr>
-      <tr><td>FTUE completion</td><td class="num">≥ 80%</td></tr>
-      <tr><td>Pet equip rate at 24h</td><td class="num">≥ 70%</td></tr>
-      <tr><td>First boss kill at 24h</td><td class="num">≥ 50%</td></tr>
-      <tr><td>First rebirth at 7d</td><td class="num">≥ 25%</td></tr>
-    </tbody>
-  </table>
+  <h2>Build phases</h2>
+  <p>The plan splits into two phases. Click into each for the full breakdown.</p>
+  <div class="grid two">
+    <div class="card note" style="margin:0">
+      <h2>📦 <a href="#launch">Launch Plan</a></h2>
+      <p>Sprints 0–7 · ~7 weeks. Tech debt → Foundation → Pets + HP → Cinematic + Pulses + Abilities → Map 2 + Boss + Materials + Rebirth + Quests → Monetization → Polish → Soft launch.</p>
+    </div>
+    <div class="card warn" style="margin:0">
+      <h2>🚀 <a href="#updates">Future Updates</a></h2>
+      <p>Post-launch live ops. Ad burn + GlobalTicker + Boss Speedrun LBs → Map 3 → D30 streaks → Trading → Squads → Subscription → Push notifs → Map 4+.</p>
+    </div>
+  </div>
 </div>
 
 <div class="card">
